@@ -114,7 +114,7 @@ export function ScrollHero() {
               inert={idx !== 0}
             >
               <p className="eyebrow mb-6">Fresh produce supply · Delhi NCR</p>
-              <h1 id="hero-title" className="max-w-[14ch] text-[clamp(2.75rem,5vw,4.75rem)] text-ink">
+              <h1 id="hero-title" className="max-w-[14ch] text-[clamp(2.75rem,5vw,4.75rem)] text-ink md:[@media(max-height:820px)]:text-[clamp(2.5rem,4vw,3.75rem)]">
                 Farm gate to your dock. Graded, packed, on indent.
               </h1>
               <p className="prose-width mt-6 text-ink-2 lg:text-lead">
