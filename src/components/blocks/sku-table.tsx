@@ -35,7 +35,7 @@ export function SkuTable({ category }: { category: Category }) {
         {category.skus.map((sku) => (
           <li key={sku} className="card px-5 py-4">
             <p className="font-medium">{sku}</p>
-            <dl className="mt-2 grid grid-cols-2 gap-2 text-sm">
+            <dl className="mt-2 grid grid-cols-2 gap-2 text-small">
               <div>
                 <dt className="text-ink-2">Grades</dt>
                 <dd>A / B, per your spec</dd>

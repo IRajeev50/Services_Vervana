@@ -41,7 +41,7 @@ export function ConsentGA({ gaId }: { gaId: string }) {
           aria-label="Analytics consent"
           className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-[8px] border border-line bg-bg p-5 shadow-[var(--shadow-lift)]"
         >
-          <p className="text-sm">
+          <p className="text-small">
             We use Google Analytics cookies to understand which pages are useful. Is that okay?
           </p>
           <div className="mt-4 flex gap-3">

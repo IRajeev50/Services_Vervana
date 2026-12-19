@@ -3,8 +3,6 @@ import { PageHero } from "@/components/blocks/page-hero";
 import { LogoStrip } from "@/components/blocks/logo-strip";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Reveal } from "@/components/blocks/reveal";
-import { ShotImage } from "@/components/blocks/shot-image";
-import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
   title: "Who We Work With — Platforms, HoReCa, FPOs — Vervana",
@@ -33,9 +31,9 @@ function Block({
           <h2 id={`${id}-title`} className="text-ink">
             {title}
           </h2>
-          {sub && <p className="mt-4 font-display text-xl font-medium text-olive">{sub}</p>}
+          {sub && <p className="mt-4 font-display text-lead font-medium text-olive">{sub}</p>}
         </Reveal>
-        <div className="prose-width text-lg text-ink/85 lg:col-span-7">{children}</div>
+        <div className="prose-width text-lead text-ink/85 lg:col-span-7">{children}</div>
       </div>
     </section>
   );
@@ -66,7 +64,6 @@ export default function PartnersPage() {
           We buy at the farm gate and at Azadpur. If you aggregate produce and can grade to spec, we want to
           see your crop calendar.
         </p>
-        <ShotImage shot={SHOTS.packLine} label="Crate of greens" sizes="(min-width: 1024px) 30vw, 100vw" className="mt-10 max-w-sm rounded-[8px]" />
       </Block>
 
       <Block
@@ -81,7 +78,7 @@ export default function PartnersPage() {
         </p>
       </Block>
 
-      <CtaBand title="Start a supply conversation." location="partners_cta" />
+      <CtaBand title="Start a supply conversation." location="partners_cta" from="/partners" />
     </>
   );
 }

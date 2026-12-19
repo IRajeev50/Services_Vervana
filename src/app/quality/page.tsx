@@ -3,7 +3,6 @@ import { PageHero } from "@/components/blocks/page-hero";
 import { SectionHeading } from "@/components/blocks/section-heading";
 import { QualityGates } from "@/components/blocks/quality-gates";
 import { CtaBand } from "@/components/blocks/cta-band";
-import { ShotImage } from "@/components/blocks/shot-image";
 import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
@@ -39,14 +38,11 @@ const BLOCKS = [
 export default function QualityPage() {
   return (
     <>
-      <PageHero eyebrow="Quality" title="Quality is a process, not a promise." />
+      <PageHero eyebrow="Quality" title="Quality is a process, not a promise." inset={SHOTS.gradingTable} caption="Gloved hands holding leafy greens" />
 
       <section className="section" aria-labelledby="gates-title">
         <div className="container-site">
-          <div className="mb-16 grid items-end gap-12 lg:grid-cols-12">
-            <SectionHeading id="gates-title" eyebrow="Three gates" title="Quality in three gates." className="mb-0 md:mb-0 lg:col-span-7" />
-            <ShotImage shot={SHOTS.gradingTable} label="Grading" sizes="(min-width: 1024px) 30vw, 100vw" className="rounded-[8px] lg:col-span-4 lg:col-start-9" />
-          </div>
+          <SectionHeading id="gates-title" eyebrow="Three gates" title="Quality in three gates." />
           <QualityGates expanded />
         </div>
       </section>
@@ -54,8 +50,8 @@ export default function QualityPage() {
       <section className="section bg-surface-2">
         <div className="container-site grid gap-6 md:grid-cols-2">
           {BLOCKS.map((b) => (
-            <section key={b.id} aria-labelledby={`${b.id}-title`} className="card p-6 md:p-8">
-              <h2 id={`${b.id}-title`} className="text-[1.75rem] text-ink">
+            <section key={b.id} aria-labelledby={`${b.id}-title`} className="border-t border-line-strong pt-6">
+              <h2 id={`${b.id}-title`} className="text-h3 text-ink">
                 {b.title}
               </h2>
               <p className="mt-4 text-ink/85">{b.body}</p>
@@ -64,7 +60,7 @@ export default function QualityPage() {
         </div>
       </section>
 
-      <CtaBand title="Start a supply conversation." location="quality_cta" />
+      <CtaBand title="Start a supply conversation." location="quality_cta" from="/quality" />
     </>
   );
 }

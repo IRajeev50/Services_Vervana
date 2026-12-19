@@ -47,8 +47,8 @@ export function ProcessTimeline({ steps, label = "Process steps" }: { steps: Ste
               <span className="mono tabular text-olive">{String(i + 1).padStart(2, "0")}</span>
               {s.time && <span className="mono tabular text-ink-2">{s.time}</span>}
             </div>
-            <h3 className="mt-3 text-[1.25rem]">{s.title}</h3>
-            <p className="mt-2 text-[0.9375rem] text-ink-2">{s.body}</p>
+            <h3 className="mt-3 text-h3">{s.title}</h3>
+            <p className="mt-2 text-small text-ink-2">{s.body}</p>
           </m.li>
         ))}
       </ol>

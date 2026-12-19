@@ -13,7 +13,7 @@ export function QualityGates({ expanded = false }: { expanded?: boolean }) {
             <span className="sr-only">Gate </span>
             {String(i + 1).padStart(2, "0")}
           </span>
-          <h3 className="text-[1.5rem] md:col-span-4 md:text-[1.75rem]">{g.title}</h3>
+          <h3 className="text-h3 md:col-span-4">{g.title}</h3>
           <div className="md:col-span-7">
             <p className="prose-width text-ink-2">{g.body}</p>
             {expanded && <p className="prose-width mt-3 text-ink">{g.extra}</p>}

@@ -17,6 +17,16 @@
   --rust: #b4532c;
   --rust-deep: #8f3f1f;
 
+  /* status (form feedback, notices) */
+  --success: #3f5f2a;
+  --success-soft: #e8eed7;
+  --warning: #7a5200;
+  --warning-soft: #f6e7c4;
+  --error: #8f3f1f;
+  --error-soft: #f6e1d6;
+  --info: #35566b;
+  --info-soft: #dde8ee;
+
   /* dark sections */
   --night: #201914;
   --night-2: #31281f;
@@ -43,6 +53,14 @@
   --color-olive-soft: var(--olive-soft);
   --color-rust: var(--rust);
   --color-rust-deep: var(--rust-deep);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
   --color-night: var(--night);
   --color-night-2: var(--night-2);
   --color-night-line: var(--night-line);
@@ -54,6 +72,18 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* 7-step type scale: label, small, body, lead, h3, h2, h1 */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.55;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.2;
 
   --radius-input: 4px;
   --radius-card: 8px;
@@ -102,13 +132,15 @@
     font-optical-sizing: auto;
   }
   h1 {
-    font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+    font-size: clamp(2.75rem, 6.6vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
   }
   h2 {
-    font-size: clamp(1.875rem, 3.5vw, 2.875rem);
+    font-size: clamp(2rem, 4vw, 3.25rem);
   }
   h3 {
-    font-size: 1.375rem;
+    font-size: 1.5rem;
     line-height: 1.2;
   }
   p {
@@ -158,7 +190,7 @@
   /* Mono label: 11px uppercase, +0.14em, for labels, specs, timestamps. */
   .mono {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1.4;
     text-transform: uppercase;
     letter-spacing: 0.14em;
@@ -166,7 +198,7 @@
   }
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.14em;
     font-weight: 500;

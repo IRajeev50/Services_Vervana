@@ -76,7 +76,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section border-t border-line" aria-labelledby="delivery-title">
+      <NightDispatch />
+
+      <section className="section" aria-labelledby="delivery-title">
         <div className="container-site">
           <SectionHeading id="delivery-title" eyebrow="Delivery" title="Three delivery points across Delhi NCR." />
           <DeliveryPoints />
@@ -90,8 +92,6 @@ export default function HomePage() {
           <MoreLink href="/quality">How we handle quality</MoreLink>
         </div>
       </section>
-
-      <NightDispatch />
 
       {SHOW_STATS && (
         <section className="section" aria-label="By the numbers">

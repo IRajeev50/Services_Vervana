@@ -24,7 +24,7 @@ export function MobileMenu({
           onClosed();
         }}
       >
-        <SheetTitle className="font-display text-2xl text-ink">Menu</SheetTitle>
+        <SheetTitle className="font-display text-h3 text-ink">Menu</SheetTitle>
         <SheetDescription className="sr-only">Site navigation</SheetDescription>
         <nav aria-label="Mobile">
           <ul className="flex flex-col">
@@ -34,7 +34,7 @@ export function MobileMenu({
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="flex min-h-12 items-center border-b border-line text-lg font-medium text-ink aria-[current=page]:text-ink"
+                    className="flex min-h-12 items-center border-b border-line text-lead font-medium text-ink aria-[current=page]:text-ink"
                   >
                     {item.label}
                   </Link>

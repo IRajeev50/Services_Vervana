@@ -22,15 +22,15 @@ export function IndentCard({ className }: { className?: string }) {
       className={cn("rounded-[8px] border border-line bg-surface shadow-[var(--shadow-lift)]", className)}
       aria-label="Example indent line, illustrative"
     >
-      <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
-        <p className="mono text-ink">Indent line</p>
-        <p className="mono tabular text-ink-2">Received ~01:00 AM</p>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-6 py-4">
+        <p className="mono whitespace-nowrap text-ink">Indent line</p>
+        <p className="mono tabular whitespace-nowrap text-ink-2">Received ~01:00 AM</p>
       </div>
       <dl className="px-6">
         {ROWS.map(([k, v]) => (
           <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-line py-3 last:border-b-0">
             <dt className="mono pt-[3px] text-ink-2">{k}</dt>
-            <dd className="text-[0.9375rem] text-ink">{v}</dd>
+            <dd className="text-small text-ink">{v}</dd>
           </div>
         ))}
       </dl>

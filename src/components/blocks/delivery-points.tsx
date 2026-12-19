@@ -67,12 +67,12 @@ export function DeliveryPoints() {
               <h3 className="sm:col-span-4">{d.city}</h3>
               <div className="sm:col-span-7">
                 <p className="mono text-ink">{d.facility}</p>
-                <p className="mt-2 text-[0.9375rem] text-ink-2">{d.line}</p>
+                <p className="mt-2 text-small text-ink-2">{d.line}</p>
               </div>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-ink-2">Delivery point and window are confirmed per indent.</p>
+        <p className="mt-6 text-small text-ink-2">Delivery point and window are confirmed per indent.</p>
       </div>
     </div>
   );

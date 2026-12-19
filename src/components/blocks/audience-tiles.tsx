@@ -14,7 +14,7 @@ export function AudienceTiles() {
             aria-label={`${a.title}: talk to us`}
           >
             <span className="mono tabular text-olive md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-            <span className="font-display text-[1.5rem] leading-tight tracking-[-0.02em] md:col-span-5 md:text-[1.75rem]">
+            <span className="font-display text-h3 leading-tight tracking-[-0.02em] md:col-span-5">
               {a.title}
             </span>
             <span className="text-ink-2 md:col-span-5">{a.body}</span>

@@ -28,7 +28,7 @@ export function RiskTable() {
       <ul className="grid gap-4 md:hidden">
         {RISK_ROWS.map((r) => (
           <li key={r.situation} className="card p-5">
-            <h3 className="text-lg text-ink">{r.situation}</h3>
+            <h3 className="text-lead text-ink">{r.situation}</h3>
             <dl className="mt-3 space-y-3">
               <div>
                 <dt className="mono text-ink-2">What happens</dt>

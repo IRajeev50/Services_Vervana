@@ -2,7 +2,6 @@ import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/blocks/page-hero";
 import { SectionHeading } from "@/components/blocks/section-heading";
 import { CtaBand } from "@/components/blocks/cta-band";
-import { ShotImage } from "@/components/blocks/shot-image";
 import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
@@ -23,12 +22,12 @@ const MILESTONES = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About" title="A supply business built on daily discipline." />
+      <PageHero eyebrow="About" title="A supply business built on daily discipline." inset={SHOTS.heroProduce} caption="A red apple" />
 
       <section className="section" aria-label="Our story">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-          <div className="prose-width space-y-6 text-lg text-ink/85">
+          <div className="prose-width space-y-6 text-lead text-ink/85">
             <p>
               Vervana Services Private Limited is a Delhi NCR fresh produce supply company, incorporated in
               January 2026. We buy, grade, pack and deliver fruits and vegetables for quick-commerce
@@ -51,9 +50,7 @@ export default function AboutPage() {
             ))}
           </ul>
           </div>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <ShotImage shot={SHOTS.heroProduce} label="Apple" sizes="(min-width: 1024px) 30vw, 100vw" />
-          </div>
+
         </div>
       </section>
 
@@ -63,7 +60,7 @@ export default function AboutPage() {
           <ol className="grid gap-6 md:grid-cols-3">
             {MILESTONES.map((m) => (
               <li key={m.when} className="border-t-2 border-olive pt-5">
-                <p className="tabular font-display text-2xl font-medium text-ink">{m.when}</p>
+                <p className="tabular font-display text-h3 font-medium text-ink">{m.when}</p>
                 <p className="mt-2 text-ink/85">{m.what}</p>
               </li>
             ))}
@@ -71,7 +68,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand title="Start a supply conversation." location="about_cta" />
+      <CtaBand title="Start a supply conversation." location="about_cta" from="/about" />
     </>
   );
 }

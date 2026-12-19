@@ -47,7 +47,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 items-center whitespace-nowrap px-3 text-[0.9375rem] text-ink-2 transition-colors duration-[120ms] hover:text-ink",
+                    "inline-flex min-h-11 items-center whitespace-nowrap px-3 text-small text-ink-2 transition-colors duration-[120ms] hover:text-ink",
                     isActive(item.href) && "text-ink underline decoration-rust decoration-2 underline-offset-[10px]",
                   )}
                 >

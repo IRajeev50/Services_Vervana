@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/blocks/section-heading";
 import { ProcessTimeline } from "@/components/blocks/process-timeline";
 import { RiskTable } from "@/components/blocks/risk-table";
 import { CtaBand } from "@/components/blocks/cta-band";
+import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
   title: "How We Supply Quick Commerce — Indent to GRN — Vervana",
@@ -22,6 +23,8 @@ export default function HowWeWorkPage() {
         eyebrow="The daily line"
         title="One day, one indent, one GRN."
         intro="Every morning starts the night before. This is exactly how a day moves through our chain — and where the risk sits."
+        inset={SHOTS.packLine}
+        caption="A crate of lettuce"
       />
 
       <section className="section" aria-labelledby="timeline-title">
@@ -38,7 +41,7 @@ export default function HowWeWorkPage() {
           <SectionHeading id="docs-title" title="Indent, PO, GRN." />
           <ul className="grid gap-6 md:grid-cols-3">
             {DOCS.map((d) => (
-              <li key={d.title} className="card p-6 md:p-8">
+              <li key={d.title} className="border-t border-line-strong pt-6">
                 <h3 className="text-ink">{d.title}</h3>
                 <p className="mt-3 text-ink-2">{d.body}</p>
               </li>
@@ -75,7 +78,7 @@ export default function HowWeWorkPage() {
             <SectionHeading id="packs-title" title="Pack formats." className="mb-8 md:mb-8" />
             <ul className="flex flex-wrap gap-2" aria-labelledby="packs-title">
               {PACK_FORMATS.map((p) => (
-                <li key={p} className="rounded-full border border-line bg-surface px-4 py-2 text-[0.9375rem]">
+                <li key={p} className="rounded-full border border-line bg-surface px-4 py-2 text-small">
                   {p}
                 </li>
               ))}
@@ -85,7 +88,7 @@ export default function HowWeWorkPage() {
         </div>
       </section>
 
-      <CtaBand title="Start a supply conversation." location="how_we_work_cta" />
+      <CtaBand title="Start a supply conversation." location="how_we_work_cta" from="/how-we-work" />
     </>
   );
 }

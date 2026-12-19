@@ -91,13 +91,13 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-line">
-        <div className="container-site flex flex-col gap-2 py-6 text-sm text-ink-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-site flex flex-col gap-2 py-6 text-small text-ink-2 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {COPYRIGHT_YEAR} {SITE.legalName}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-6">
             <p>Some imagery is illustrative.</p>
-            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-ink sm:min-h-0">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">
               Privacy
             </Link>
           </div>

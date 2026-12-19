@@ -5,6 +5,8 @@ import { PageHero } from "@/components/blocks/page-hero";
 import { SectionHeading } from "@/components/blocks/section-heading";
 import { SkuTable } from "@/components/blocks/sku-table";
 import { CtaBand } from "@/components/blocks/cta-band";
+import { HeroVisual } from "@/components/blocks/hero-visual";
+import { Inset } from "@/components/blocks/editorial-image";
 
 export const metadata = pageMetadata({
   title: "Fruits & Vegetables We Supply — 36 SKUs — Vervana",
@@ -21,14 +23,16 @@ export default function SupplyPage() {
         eyebrow="The range"
         title="Thirty-six SKUs. Your grades, your packs."
         intro="Twenty-four fruits and twelve vegetables, in the formats your platform runs. The list moves with the season; availability is confirmed on every indent."
-      >
-        <nav aria-label="Categories" className="mt-8">
-          <ul className="flex flex-wrap gap-2">
+        aside={<div className="hero-media"><HeroVisual /></div>}
+      />
+      <div className="sticky top-[64px] z-30 border-b border-line bg-bg xl:top-[76px]">
+        <nav aria-label="Categories" className="container-site">
+          <ul className="-mx-6 flex gap-2 overflow-x-auto px-6 py-3 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
             {CATEGORIES.map((c) => (
               <li key={c.id}>
                 <a
                   href={`#${c.id}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 text-[0.9375rem] hover:border-olive"
+                  className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-surface px-4 text-small hover:border-olive"
                 >
                   {c.name}
                 </a>
@@ -36,21 +40,31 @@ export default function SupplyPage() {
             ))}
           </ul>
         </nav>
-      </PageHero>
+      </div>
 
       <div className="section">
         <div className="container-site space-y-16 md:space-y-20">
           {CATEGORIES.map((c) => (
-            <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`}>
+            <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`} className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+              {c.photo && (
+                <Inset
+                  shot={c.photo}
+                  ratio="landscape"
+                  sizes="(min-width: 1024px) 22vw, 100vw"
+                  className="hidden lg:col-span-3 lg:block lg:self-start lg:sticky lg:top-[160px]"
+                />
+              )}
+              <div className="lg:col-span-9">
               <div className="mb-6 flex items-baseline justify-between gap-4">
                 <h2 id={`${c.id}-title`} className="text-ink">
                   {c.name}
                 </h2>
-                <p className="tabular shrink-0 text-sm text-ink-2">
+                <p className="tabular shrink-0 text-small text-ink-2">
                   {c.skus.length} SKU{c.skus.length === 1 ? "" : "s"}
                 </p>
               </div>
               <SkuTable category={c} />
+              </div>
             </section>
           ))}
         </div>
@@ -69,11 +83,11 @@ export default function SupplyPage() {
             }
           />
           <ul className="grid gap-6 md:grid-cols-2">
-            <li className="card p-6 md:p-8">
+            <li className="border-t border-line-strong pt-6">
               <h3 className="text-ink">A grade</h3>
               <p className="mt-3 text-ink-2">Retail and platform shelf standard.</p>
             </li>
-            <li className="card p-6 md:p-8">
+            <li className="border-t border-line-strong pt-6">
               <h3 className="text-ink">B grade</h3>
               <p className="mt-3 text-ink-2">Volume, processing and price-led programmes.</p>
             </li>
@@ -81,7 +95,7 @@ export default function SupplyPage() {
         </div>
       </section>
 
-      <CtaBand title="Send us your indent format." location="supply_cta" />
+      <CtaBand title="Send us your indent format." location="supply_cta" from="/supply" />
     </>
   );
 }

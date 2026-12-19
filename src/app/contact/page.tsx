@@ -29,7 +29,7 @@ export default function ContactPage() {
           </div>
           <aside className="lg:col-span-4" aria-labelledby="direct-title">
             <div className="card space-y-5 p-6 lg:sticky lg:top-24">
-              <h2 id="direct-title" className="text-[1.5rem] text-ink">
+              <h2 id="direct-title" className="text-h3 text-ink">
                 Prefer to talk directly?
               </h2>
               {wa && (
@@ -45,11 +45,11 @@ export default function ContactPage() {
                   Message us on WhatsApp
                 </a>
               )}
-              <ul className="space-y-3 text-[0.9375rem]">
+              <ul className="space-y-3 text-small">
                 {CONTACT.email && (
                   <li className="flex items-start gap-3">
                     <Mail aria-hidden="true" className="mt-1 size-4 shrink-0 text-olive" />
-                    <a href={`mailto:${CONTACT.email}`} className="text-link break-all">
+                    <a href={`mailto:${CONTACT.email}`} className="text-link inline-flex min-h-11 items-center break-all">
                       {CONTACT.email}
                     </a>
                   </li>

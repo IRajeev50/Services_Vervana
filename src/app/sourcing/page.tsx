@@ -3,7 +3,6 @@ import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/blocks/page-hero";
 import { SectionHeading } from "@/components/blocks/section-heading";
 import { CtaBand } from "@/components/blocks/cta-band";
-import { ShotImage } from "@/components/blocks/shot-image";
 import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
@@ -46,15 +45,16 @@ export default function SourcingPage() {
         eyebrow="Sourcing"
         title="Sourced every morning."
         intro="Our chain starts at Azadpur and in the growing belts. Both are checked daily, because freshness is a buying decision before it is a packing decision."
+        plate={SHOTS.farmGate}
+        caption="Crates of apples between orchard rows"
       />
 
       <section className="section" aria-labelledby="how-title">
         <div className="container-site">
           <SectionHeading id="how-title" eyebrow="How we source" title="Two channels, one standard." />
-          <ShotImage shot={SHOTS.mandiCrates} label="Market crates" sizes="(min-width: 1440px) 1248px, 100vw" className="mb-12 rounded-[8px]" />
           <ul className="grid gap-6 md:grid-cols-2">
             {CHANNELS.map((c) => (
-              <li key={c.title} className="card p-6 md:p-8">
+              <li key={c.title} className="border-t border-line-strong pt-6">
                 <h3 className="text-ink">{c.title}</h3>
                 <p className="mt-3 text-ink-2">{c.body}</p>
               </li>
@@ -65,22 +65,15 @@ export default function SourcingPage() {
 
       <section className="section bg-surface-2" aria-labelledby="regions-title">
         <div className="container-site">
-          <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-          <SectionHeading id="regions-title" title="Growing regions." />
-          <dl className="grid gap-x-10">
+          <SectionHeading id="regions-title" eyebrow="Where it grows" title="Growing regions." />
+          <dl className="grid gap-x-10 sm:grid-cols-2">
             {REGIONS.map((r) => (
               <div key={r.crop} className="border-t border-line py-5">
-                <dt className="font-display text-xl font-medium text-ink">{r.crop}</dt>
+                <dt className="font-display text-lead font-medium text-ink">{r.crop}</dt>
                 <dd className="mt-1 text-ink-2">{r.where}</dd>
               </div>
             ))}
           </dl>
-          </div>
-          <div className="lg:col-span-6">
-            <ShotImage shot={SHOTS.farmGate} label="Orchard crates" sizes="(min-width: 1024px) 50vw, 100vw" />
-          </div>
-          </div>
         </div>
       </section>
 
@@ -91,14 +84,14 @@ export default function SourcingPage() {
               id="programme-title"
               eyebrow="Partner programme"
               title="For FPOs, FPCs and aggregators."
-              intro={<p className="font-display text-xl font-medium text-olive">Open for more, working with a few.</p>}
+              intro={<p className="font-display text-lead font-medium text-olive">Open for more, working with a few.</p>}
             />
           </div>
           <div className="lg:col-span-7">
             <h3 className="text-ink">What we offer</h3>
             <ul className="mt-5 space-y-3">
               {OFFER.map((o) => (
-                <li key={o} className="flex items-center gap-3 text-lg">
+                <li key={o} className="flex items-center gap-3 text-lead">
                   <Check aria-hidden="true" className="size-5 shrink-0 text-olive" />
                   {o}
                 </li>
@@ -114,7 +107,7 @@ export default function SourcingPage() {
             id="traders-title"
             title="Traders."
             intro={
-              <p className="text-lg text-ink/85">
+              <p className="text-lead text-ink/85">
                 We buy through Azadpur&apos;s licensed trader channel. Relationships there are long, and they
                 are part of our quality control.
               </p>
@@ -124,7 +117,7 @@ export default function SourcingPage() {
         </div>
       </section>
 
-      <CtaBand title="Start a supply conversation." location="sourcing_cta" />
+      <CtaBand title="Start a supply conversation." location="sourcing_cta" from="/sourcing" />
     </>
   );
 }

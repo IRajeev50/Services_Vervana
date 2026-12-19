@@ -20,12 +20,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Notice } from "@/components/ui/notice";
+import { CONTACT } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-1.5 text-sm font-medium text-rust-deep">
+    <p id={id} className="mt-1.5 text-small font-medium text-rust-deep">
       {message}
     </p>
   );
@@ -37,12 +39,17 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
   const [showSummary, setShowSummary] = React.useState(false);
   const started = React.useRef(false);
   const summaryRef = React.useRef<HTMLDivElement>(null);
-  const [summaryFocusKey, setSummaryFocusKey] = React.useState(0);
+  const [, setSummaryFocusKey] = React.useState(0);
+  const focusPending = React.useRef(false);
 
-  // Move focus to the error summary after each failed submit.
+  // Move focus to the error summary after each failed submit. The errors can
+  // arrive a render after onInvalid, so focus once the summary is in the DOM.
   React.useEffect(() => {
-    if (summaryFocusKey > 0) summaryRef.current?.focus();
-  }, [summaryFocusKey]);
+    if (focusPending.current && summaryRef.current) {
+      focusPending.current = false;
+      summaryRef.current.focus();
+    }
+  });
 
   const {
     register,
@@ -52,6 +59,8 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
   } = useForm<EnquiryInput, unknown, Enquiry>({
     resolver: zodResolver(enquirySchema),
     mode: "onBlur",
+    // The error summary takes focus (GOV.UK pattern), not the first field.
+    shouldFocusError: false,
     reValidateMode: "onChange",
     defaultValues: {
       name: "",
@@ -93,7 +102,7 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) {
-        setServerError(json.error || "Something went wrong. Please try again, or message us on WhatsApp.");
+        setServerError(json.error || "Something went wrong on our side.");
         return;
       }
       track("form_submit", { buyer_type: data.buyerType });
@@ -104,6 +113,7 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
   };
 
   const onInvalid = () => {
+    focusPending.current = true;
     setShowSummary(true);
     setSummaryFocusKey((k) => k + 1);
   };
@@ -120,14 +130,14 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
       aria-label="Supply enquiry"
     >
       {showSummary && errorKeys.length > 0 && (
-        <div
+        <Notice
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-[4px] border border-rust/50 bg-surface p-4 text-sm"
+          tone="error"
+          title={`Please fix ${errorKeys.length === 1 ? "this field" : `these ${errorKeys.length} fields`}:`}
         >
-          <p className="font-semibold text-rust-deep">Please fix {errorKeys.length === 1 ? "this field" : `these ${errorKeys.length} fields`}:</p>
-          <ul className="mt-2 list-disc pl-5">
+          <ul className="list-disc pl-5">
             {errorKeys.map((k) => (
               <li key={k}>
                 <a href={`#${id(k)}`} className="underline">
@@ -136,15 +146,19 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
               </li>
             ))}
           </ul>
-        </div>
+        </Notice>
       )}
       {serverError && (
-        <div role="alert" className="rounded-[4px] border border-rust/50 bg-surface p-4 text-sm font-medium text-rust-deep">
-          {serverError}
-        </div>
+        <Notice role="alert" tone="error" title="Your enquiry was not sent.">
+          {serverError} Try again, or email us at{" "}
+          <a href={`mailto:${CONTACT.email}`} className="underline">
+            {CONTACT.email}
+          </a>
+          .
+        </Notice>
       )}
 
-      <p className="text-sm text-ink-2">
+      <p className="text-small text-ink-2">
         Fields marked <span className="text-rust-deep">*</span> are required.
       </p>
 
@@ -231,7 +245,7 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
         />
         <div className="flex items-start justify-between gap-4">
           <FieldError id={errId("need")} message={errors.need?.message} />
-          <p id={id("need-count")} className="tabular ml-auto mt-1.5 text-xs text-ink-2">
+          <p id={id("need-count")} className="tabular ml-auto mt-1.5 text-label text-ink-2">
             {needLen}/{NEED_MAX}
           </p>
         </div>
