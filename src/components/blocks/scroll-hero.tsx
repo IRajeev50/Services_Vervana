@@ -101,7 +101,7 @@ export function ScrollHero() {
             : "relative md:h-[calc(100svh-var(--header-h))] md:min-h-[600px]"
         }
       >
-        <div className="container-site relative grid h-full items-center gap-8 pb-10 pt-10 md:grid-cols-12 md:pb-0 md:pt-0">
+        <div className="container-site relative grid h-full items-center gap-8 pb-10 pt-10 md:grid-cols-12 md:pb-12 md:pt-0">
           {/* Text column */}
           <div className="relative z-10 md:col-span-6 lg:col-span-5">
             <m.div
@@ -161,7 +161,7 @@ export function ScrollHero() {
                       {String(idx).padStart(2, "0")} /{" "}
                       {String(STAGES).padStart(2, "0")} · {cat.skus.length} SKUs
                     </p>
-                    <p className="mt-4 font-display text-[clamp(3.5rem,8vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">
+                    <p className="mt-4 font-display text-[clamp(2.75rem,5.4vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">
                       {cat.name}
                     </p>
                     <ul
@@ -191,7 +191,7 @@ export function ScrollHero() {
           </div>
 
           {/* Ring column */}
-          <div className="hero-media relative -mx-6 aspect-[16/10] md:mx-0 md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[56%] lg:w-[62%]">
+          <div className="hero-media relative -mx-6 aspect-[16/10] md:mx-0 md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[50%] lg:w-[52%] xl:w-[54%]">
             <Image
               src={POSTER}
               alt="Six fruits in a ring: an apple, a guava, an orange, a dragon fruit, a red bell pepper and a pomegranate"
@@ -212,7 +212,7 @@ export function ScrollHero() {
         {live && (
           <ol
             aria-hidden="true"
-            className="container-site absolute inset-x-0 bottom-8 flex gap-2"
+            className="container-site absolute inset-x-0 bottom-5 flex gap-2"
           >
             {CATEGORIES.map((c, i) => (
               <li

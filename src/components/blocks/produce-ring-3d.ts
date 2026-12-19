@@ -326,6 +326,11 @@ export function mountRing(container: HTMLElement, opts: { still?: boolean } = {}
     const h = container.clientHeight || 1;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    // Fit the whole ring (about 7 units wide) inside the canvas at any aspect.
+    const halfTan = Math.tan(((camera.fov / 2) * Math.PI) / 180);
+    const dist = Math.max(12.6, 7.4 / (2 * halfTan * camera.aspect));
+    camera.position.set(0, 2.5 * (dist / 12.6), dist);
+    camera.lookAt(0, 0.1, 0);
     camera.updateProjectionMatrix();
   };
   resize();
