@@ -9,7 +9,7 @@ const EnquiryForm = dynamic(() => import("./enquiry-form").then((m) => m.Enquiry
 });
 
 function FormSkeleton() {
-  return <div aria-hidden="true" className="min-h-[760px] rounded-[var(--radius)] border border-dashed border-line" />;
+  return <div aria-hidden="true" className="min-h-[760px] rounded-[8px] border border-dashed border-line" />;
 }
 
 /**

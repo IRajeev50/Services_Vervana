@@ -15,6 +15,7 @@ export type Category = {
   kind: "fruit" | "vegetable";
   // TODO: client photo. Add e.g. "/images/category-apples.jpg" when ready.
   image?: string;
+  imageAlt?: string;
   imageLabel: string;
 };
 

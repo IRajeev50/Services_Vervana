@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-1.5 text-sm font-medium text-chilli">
+    <p id={id} className="mt-1.5 text-sm font-medium text-rust-deep">
       {message}
     </p>
   );
@@ -109,7 +109,7 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
   };
 
   const errorKeys = Object.keys(errors).filter((k) => k !== "website") as (keyof EnquiryInput)[];
-  const req = <span aria-hidden="true" className="text-chilli"> *</span>;
+  const req = <span aria-hidden="true" className="text-rust-deep"> *</span>;
 
   return (
     <form
@@ -124,9 +124,9 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-[12px] border border-chilli/40 bg-white p-4 text-sm"
+          className="rounded-[4px] border border-rust/50 bg-surface p-4 text-sm"
         >
-          <p className="font-semibold text-chilli">Please fix {errorKeys.length === 1 ? "this field" : `these ${errorKeys.length} fields`}:</p>
+          <p className="font-semibold text-rust-deep">Please fix {errorKeys.length === 1 ? "this field" : `these ${errorKeys.length} fields`}:</p>
           <ul className="mt-2 list-disc pl-5">
             {errorKeys.map((k) => (
               <li key={k}>
@@ -139,13 +139,13 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
         </div>
       )}
       {serverError && (
-        <div role="alert" className="rounded-[12px] border border-chilli/40 bg-white p-4 text-sm font-medium text-chilli">
+        <div role="alert" className="rounded-[4px] border border-rust/50 bg-surface p-4 text-sm font-medium text-rust-deep">
           {serverError}
         </div>
       )}
 
-      <p className="text-sm text-muted">
-        Fields marked <span className="text-chilli">*</span> are required.
+      <p className="text-sm text-ink-2">
+        Fields marked <span className="text-rust-deep">*</span> are required.
       </p>
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -198,14 +198,14 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
         </div>
         <div>
           <Label htmlFor={id("cities")}>
-            Cities you buy for <span className="font-normal text-muted">(optional)</span>
+            Cities you buy for <span className="font-normal text-ink-2">(optional)</span>
           </Label>
           <Input className="mt-2" {...a11y("cities")} {...register("cities")} />
           <FieldError id={errId("cities")} message={errors.cities?.message} />
         </div>
         <div>
           <Label htmlFor={id("volume")}>
-            Monthly volume <span className="font-normal text-muted">(optional)</span>
+            Monthly volume <span className="font-normal text-ink-2">(optional)</span>
           </Label>
           <Select className="mt-2" {...a11y("volume")} {...register("volume")}>
             <option value="">Choose one</option>
@@ -231,7 +231,7 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
         />
         <div className="flex items-start justify-between gap-4">
           <FieldError id={errId("need")} message={errors.need?.message} />
-          <p id={id("need-count")} className="tabular ml-auto mt-1.5 text-xs text-muted">
+          <p id={id("need-count")} className="tabular ml-auto mt-1.5 text-xs text-ink-2">
             {needLen}/{NEED_MAX}
           </p>
         </div>
@@ -247,7 +247,7 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
         <div className="flex items-start gap-3">
           <input
             type="checkbox"
-            className="mt-0.5 size-5 shrink-0 accent-[var(--leaf)]"
+            className="mt-0.5 size-5 shrink-0 accent-[var(--olive)]"
             {...a11y("consent")}
             {...register("consent")}
           />

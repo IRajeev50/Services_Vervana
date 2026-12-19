@@ -1,44 +1,65 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens (brief §4). Edit colours here, not in components.
+   Design tokens. Source of truth: DESIGN.md. Edit colours here only.
    ------------------------------------------------------------------ */
 :root {
-  --ink: #14201a;
-  --forest: #14532d;
-  --leaf: #2f7d4f;
-  --cream: #fbf7ef;
-  --sand: #f1e9da;
-  --saffron: #e07a1f;
-  /* Button fill: a deeper saffron so white button text meets WCAG AA
-     (4.6:1). The brief's #E07A1F with white text is only 3.0:1. */
-  --saffron-deep: #b95a0c;
-  --chilli: #b23b2e;
-  --line: #e3daca;
-  --muted: #5c6b62;
-  --radius: 16px;
-  --maxw: 1200px;
+  --bg: #f6ede0;
+  --surface: #fdf9f1;
+  --surface-2: #fbf5ea;
+  --border: #e7dac6;
+  --border-strong: #dccbb0;
+  --ink: #302619;
+  --ink-2: #6f6455;
+  --olive: #5e6e3c;
+  --olive-deep: #47542d;
+  --olive-soft: #e8eed7;
+  --rust: #b4532c;
+  --rust-deep: #8f3f1f;
+
+  /* dark sections */
+  --night: #201914;
+  --night-2: #31281f;
+  --night-line: #3a3026;
+  --night-ink: #f3ebdd;
+  --night-ink-2: #bcae99;
+  --night-olive: #93a862;
+  --night-rust: #d67a4c;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --maxw: 1440px;
 }
 
 @theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
   --color-ink: var(--ink);
-  --color-forest: var(--forest);
-  --color-leaf: var(--leaf);
-  --color-cream: var(--cream);
-  --color-sand: var(--sand);
-  --color-saffron: var(--saffron);
-  --color-saffron-deep: var(--saffron-deep);
-  --color-chilli: var(--chilli);
-  --color-line: var(--line);
-  --color-muted: var(--muted);
+  --color-ink-2: var(--ink-2);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-olive-soft: var(--olive-soft);
+  --color-rust: var(--rust);
+  --color-rust-deep: var(--rust-deep);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-line: var(--night-line);
+  --color-night-ink: var(--night-ink);
+  --color-night-ink-2: var(--night-ink-2);
+  --color-night-olive: var(--night-olive);
+  --color-night-rust: var(--night-rust);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --radius-card: var(--radius);
-  --radius-btn: 12px;
+  --radius-input: 4px;
+  --radius-card: 8px;
 
-  --shadow-card: 0 8px 24px rgba(20, 32, 26, 0.08);
+  --shadow-lift: 0 20px 60px rgba(48, 38, 25, 0.08);
+  --ease-brand: var(--ease);
 
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
@@ -57,7 +78,7 @@
     }
   }
   body {
-    background: var(--cream);
+    background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -76,30 +97,33 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
     line-height: 1.05;
-    font-weight: 600;
+    font-weight: 500;
     text-wrap: balance;
+    font-optical-sizing: auto;
   }
   h1 {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-size: clamp(2.75rem, 5.5vw, 4.75rem);
   }
   h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-size: clamp(1.875rem, 3.5vw, 2.875rem);
   }
   h3 {
     font-size: 1.375rem;
-    font-weight: 500;
     line-height: 1.2;
   }
   p {
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--leaf);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 2px;
+  }
+  .dark-section :focus-visible {
+    outline-color: var(--night-ink);
   }
   ::selection {
-    background: var(--sand);
+    background: var(--olive-soft);
   }
   [id] {
     scroll-margin-top: 88px;
@@ -113,47 +137,77 @@
     margin-inline: auto;
     padding-inline: 24px;
   }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 48px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-site {
+      padding-inline: 96px;
+    }
+  }
   .section {
-    padding-block: 56px;
+    padding-block: 64px;
   }
   @media (min-width: 768px) {
     .section {
-      padding-block: 96px;
+      padding-block: 128px;
     }
   }
-  .eyebrow {
-    font-size: 0.75rem;
+  /* Mono label: 11px uppercase, +0.14em, for labels, specs, timestamps. */
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-weight: 600;
-    color: var(--leaf);
+    letter-spacing: 0.14em;
+    font-weight: 500;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    color: var(--olive);
   }
   .prose-width {
-    max-width: 68ch;
+    max-width: 62ch;
   }
   .tabular {
     font-variant-numeric: tabular-nums;
   }
   .card {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
     transition:
-      box-shadow 200ms ease,
-      border-color 200ms ease;
+      box-shadow 240ms var(--ease),
+      border-color 240ms var(--ease),
+      background-color 240ms var(--ease);
   }
   .card-hover:hover {
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-lift);
+  }
+  .hairline-row {
+    border-top: 1px solid var(--border);
+    transition: background-color 240ms var(--ease);
   }
   .text-link {
-    color: var(--forest);
-    font-weight: 600;
+    color: var(--olive);
+    font-weight: 500;
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+    text-underline-offset: 5px;
+    transition: color 120ms var(--ease);
   }
   .text-link:hover {
-    text-decoration-thickness: 2px;
+    color: var(--olive-deep);
+  }
+  .dark-section {
+    background: var(--night);
+    color: var(--night-ink);
   }
 }
 
@@ -161,7 +215,7 @@
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -179,7 +233,7 @@
   }
 }
 .hero-stagger > * {
-  animation: fade-up 400ms ease-out both;
+  animation: fade-up 480ms var(--ease) both;
 }
 .hero-stagger > *:nth-child(2) {
   animation-delay: 60ms;
@@ -191,7 +245,7 @@
   animation-delay: 180ms;
 }
 .hero-media {
-  animation: fade-scale 600ms ease-out both;
+  animation: fade-scale 600ms var(--ease) both;
 }
 @media (prefers-reduced-motion: reduce) {
   @keyframes fade-up {

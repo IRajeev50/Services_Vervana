@@ -2,8 +2,8 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * Neutral sand block used until client photos arrive.
- * TODO: client photo — pass `src` (e.g. "/images/hero-produce.jpg") and `alt` to show the real image.
+ * Photo slot. With `src`, renders next/image (AVIF/WebP, lazy unless priority).
+ * Without it, a neutral surface block with a small label (TODO: photo).
  */
 export function MediaPlaceholder({
   label,
@@ -15,6 +15,7 @@ export function MediaPlaceholder({
   sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
   className,
   imgClassName,
+  quality = 72,
 }: {
   label: string;
   src?: string;
@@ -25,10 +26,11 @@ export function MediaPlaceholder({
   sizes?: string;
   className?: string;
   imgClassName?: string;
+  quality?: number;
 }) {
   return (
     <div
-      className={cn("relative overflow-hidden bg-sand", className)}
+      className={cn("relative overflow-hidden bg-surface-2", className)}
       style={{ aspectRatio: `${width} / ${height}` }}
     >
       {src ? (
@@ -38,14 +40,14 @@ export function MediaPlaceholder({
           width={width}
           height={height}
           priority={priority}
+          fetchPriority={priority ? "high" : undefined}
+          quality={quality}
           sizes={sizes}
           className={cn("h-full w-full object-cover", imgClassName)}
         />
       ) : (
         <div aria-hidden="true" className="absolute inset-0 flex items-end p-4">
-          <span className="rounded-full border border-line bg-cream/80 px-3 py-1 text-xs font-medium text-muted">
-            {label} · placeholder
-          </span>
+          <span className="mono rounded-full border border-line bg-surface px-3 py-1 text-ink-2">{label}</span>
         </div>
       )}
     </div>

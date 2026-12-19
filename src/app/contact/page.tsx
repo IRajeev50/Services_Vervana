@@ -29,7 +29,7 @@ export default function ContactPage() {
           </div>
           <aside className="lg:col-span-4" aria-labelledby="direct-title">
             <div className="card space-y-5 p-6 lg:sticky lg:top-24">
-              <h2 id="direct-title" className="text-[1.5rem] text-forest">
+              <h2 id="direct-title" className="text-[1.5rem] text-ink">
                 Prefer to talk directly?
               </h2>
               {wa && (
@@ -39,7 +39,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   data-event="whatsapp_click"
                   data-location="contact_sidebar"
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[12px] bg-forest px-5 font-semibold text-cream hover:bg-[color-mix(in_srgb,var(--forest),black_8%)]"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-olive-deep px-5 font-medium text-bg hover:bg-[color-mix(in_srgb,var(--olive-deep),black_8%)]"
                 >
                   <WhatsAppIcon className="size-5" />
                   Message us on WhatsApp
@@ -48,7 +48,7 @@ export default function ContactPage() {
               <ul className="space-y-3 text-[0.9375rem]">
                 {CONTACT.email && (
                   <li className="flex items-start gap-3">
-                    <Mail aria-hidden="true" className="mt-1 size-4 shrink-0 text-leaf" />
+                    <Mail aria-hidden="true" className="mt-1 size-4 shrink-0 text-olive" />
                     <a href={`mailto:${CONTACT.email}`} className="text-link break-all">
                       {CONTACT.email}
                     </a>
@@ -56,18 +56,18 @@ export default function ContactPage() {
                 )}
                 {CONTACT.phone && (
                   <li className="flex items-start gap-3">
-                    <Phone aria-hidden="true" className="mt-1 size-4 shrink-0 text-leaf" />
+                    <Phone aria-hidden="true" className="mt-1 size-4 shrink-0 text-olive" />
                     <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className="text-link">
                       {CONTACT.phone}
                     </a>
                   </li>
                 )}
                 <li className="flex items-start gap-3">
-                  <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-leaf" />
+                  <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0 text-olive" />
                   <span>{CONTACT.address}</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Clock aria-hidden="true" className="mt-1 size-4 shrink-0 text-leaf" />
+                  <Clock aria-hidden="true" className="mt-1 size-4 shrink-0 text-olive" />
                   <span>{CONTACT.responseTime}</span>
                 </li>
               </ul>

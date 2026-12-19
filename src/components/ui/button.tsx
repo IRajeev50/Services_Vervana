@@ -4,20 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[12px] px-5 py-2.5 text-[0.9375rem] font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[4px] px-5 py-2.5 text-[0.9375rem] font-medium transition-colors duration-[120ms] ease-[var(--ease)] disabled:pointer-events-none disabled:opacity-60 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        // One saffron element per viewport.
-        primary:
-          "bg-saffron-deep text-white hover:bg-[color-mix(in_srgb,var(--saffron-deep),black_8%)]",
+        primary: "bg-ink text-bg hover:bg-[color-mix(in_srgb,var(--ink),black_8%)]",
         secondary:
-          "border border-ink/20 bg-transparent text-ink hover:bg-[color-mix(in_srgb,var(--cream),black_8%)]",
+          "border border-ink text-ink hover:bg-[color-mix(in_srgb,var(--bg),black_6%)]",
         onDark:
-          "border border-cream/40 bg-transparent text-cream hover:bg-[color-mix(in_srgb,var(--forest),black_8%)]",
-        light:
-          "bg-cream text-forest hover:bg-[color-mix(in_srgb,var(--cream),black_8%)]",
-        ghost: "text-ink hover:bg-sand",
+          "bg-night-ink text-night hover:bg-[color-mix(in_srgb,var(--night-ink),black_8%)]",
+        onDarkOutline:
+          "border border-night-ink-2 text-night-ink hover:bg-night-2",
+        ghost: "text-ink hover:bg-surface-2",
       },
       size: {
         default: "",

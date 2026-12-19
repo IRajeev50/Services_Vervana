@@ -46,11 +46,11 @@ export default function QualityPage() {
         </div>
       </section>
 
-      <section className="section bg-sand/60">
+      <section className="section bg-surface-2">
         <div className="container-site grid gap-6 md:grid-cols-2">
           {BLOCKS.map((b) => (
             <section key={b.id} aria-labelledby={`${b.id}-title`} className="card p-6 md:p-8">
-              <h2 id={`${b.id}-title`} className="text-[1.75rem] text-forest">
+              <h2 id={`${b.id}-title`} className="text-[1.75rem] text-ink">
                 {b.title}
               </h2>
               <p className="mt-4 text-ink/85">{b.body}</p>

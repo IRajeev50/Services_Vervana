@@ -1,30 +1,25 @@
-import { ScanLine, ShieldCheck, Sprout } from "lucide-react";
 import { QUALITY_GATES } from "@/content/process";
 
-const ICONS = [Sprout, ScanLine, ShieldCheck];
-
+/** Three gates as hairline rows (not cards): mono number, name, copy. */
 export function QualityGates({ expanded = false }: { expanded?: boolean }) {
   return (
-    <ol className="grid gap-6 md:grid-cols-3">
-      {QUALITY_GATES.map((g, i) => {
-        const Icon = ICONS[i];
-        return (
-          <li key={g.title} className="card p-6 md:p-8">
-            <div className="flex items-center justify-between">
-              <span className="tabular font-display text-4xl font-semibold text-leaf" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <Icon aria-hidden="true" className="size-6 text-leaf" />
-            </div>
-            <h3 className="mt-6">
-              <span className="sr-only">Gate {i + 1}: </span>
-              {g.title}
-            </h3>
-            <p className="mt-3 text-muted">{g.body}</p>
-            {expanded && <p className="mt-3 border-t border-line pt-3 text-ink/85">{g.extra}</p>}
-          </li>
-        );
-      })}
+    <ol className="border-b border-line">
+      {QUALITY_GATES.map((g, i) => (
+        <li
+          key={g.title}
+          className="hairline-row grid gap-3 py-8 hover:bg-surface-2 md:grid-cols-12 md:gap-8 md:py-10"
+        >
+          <span className="mono tabular text-olive md:col-span-1 md:pt-2">
+            <span className="sr-only">Gate </span>
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 className="text-[1.5rem] md:col-span-4 md:text-[1.75rem]">{g.title}</h3>
+          <div className="md:col-span-7">
+            <p className="prose-width text-ink-2">{g.body}</p>
+            {expanded && <p className="prose-width mt-3 text-ink">{g.extra}</p>}
+          </div>
+        </li>
+      ))}
     </ol>
   );
 }

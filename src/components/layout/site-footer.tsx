@@ -2,57 +2,52 @@ import Link from "next/link";
 import { CONTACT, COPYRIGHT_YEAR, NAV, PLATFORMS, SITE, whatsappUrl } from "@/content/site";
 import { Wordmark } from "./wordmark";
 
+const linkCls =
+  "inline-flex min-h-11 items-center text-ink-2 transition-colors duration-[120ms] hover:text-ink md:min-h-9";
+
 export function SiteFooter() {
   const wa = whatsappUrl();
   return (
-    <footer className="bg-forest text-cream">
-      <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4 lg:py-20">
-        <div className="space-y-3">
-          <Wordmark tone="cream" />
-          <p className="font-semibold">{SITE.legalName}</p>
-          <p className="text-cream/85">{SITE.location}</p>
-          <p className="text-sm text-cream/85">{SITE.credentials}</p>
+    <footer className="border-t border-line bg-surface-2">
+      <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-24">
+        <div className="space-y-4 lg:col-span-4">
+          <Wordmark />
+          <p className="font-medium">{SITE.legalName}</p>
+          <p className="text-ink-2">{SITE.location}</p>
+          <p className="mono text-ink-2">{SITE.credentials}</p>
         </div>
 
-        <nav aria-label="Footer">
-          <h2 className="mb-3 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-cream/80">
-            Site
-          </h2>
-          <ul className="space-y-1">
+        <nav aria-label="Footer" className="lg:col-span-3">
+          <h2 className="mono mb-4 font-sans text-olive">Site</h2>
+          <ul>
             {NAV.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-11 items-center hover:underline md:min-h-9">
+                <Link href={item.href} className={linkCls}>
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/contact" className="inline-flex min-h-11 items-center hover:underline md:min-h-9">
+              <Link href="/contact" className={linkCls}>
                 Contact
               </Link>
             </li>
           </ul>
         </nav>
 
-        <div>
-          <h2 className="mb-3 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-cream/80">
-            Contact
-          </h2>
-          <ul className="space-y-1">
+        <div className="lg:col-span-3">
+          <h2 className="mono mb-4 font-sans text-olive">Contact</h2>
+          <ul>
             {CONTACT.email && (
               <li>
-                <a href={`mailto:${CONTACT.email}`} className="inline-flex min-h-11 items-center break-all hover:underline md:min-h-9">
+                <a href={`mailto:${CONTACT.email}`} className={`${linkCls} break-all`}>
                   {CONTACT.email}
                 </a>
               </li>
             )}
             {CONTACT.phone && (
               <li>
-                <a
-                  href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
-                  data-event="phone_click"
-                  className="inline-flex min-h-11 items-center hover:underline md:min-h-9"
-                >
+                <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} data-event="phone_click" className={linkCls}>
                   {CONTACT.phone}
                 </a>
               </li>
@@ -65,7 +60,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   data-event="whatsapp_click"
                   data-location="footer"
-                  className="inline-flex min-h-11 items-center hover:underline md:min-h-9"
+                  className={linkCls}
                 >
                   WhatsApp
                 </a>
@@ -74,21 +69,20 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div>
-          <h2 className="mb-3 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-cream/80">
-            Working with
-          </h2>
-          <ul className="flex items-center gap-8">
+        <div className="lg:col-span-2">
+          <h2 className="mono mb-4 font-sans text-olive">Working with</h2>
+          <ul className="flex items-center gap-8 lg:flex-col lg:items-start lg:gap-4">
             {PLATFORMS.map((p) => (
               <li key={p.name}>
-                {/* Plain <img>: SVG logos need no optimisation, and this keeps next/image JS off pages without photos. */}
+                {/* Plain <img>: SVG logos need no optimisation. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={p.logo}
                   alt={p.name}
                   width={Math.round((p.width * 20) / p.height)}
                   height={20}
-                  className="h-5 w-auto brightness-0 invert"
+                  decoding="async"
+                  className="h-5 w-auto opacity-70 grayscale"
                 />
               </li>
             ))}
@@ -96,14 +90,17 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-cream/15">
-        <div className="container-site flex flex-col gap-2 py-6 text-sm text-cream/80 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-line">
+        <div className="container-site flex flex-col gap-2 py-6 text-sm text-ink-2 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {COPYRIGHT_YEAR} {SITE.legalName}. All rights reserved.
           </p>
-          <Link href="/privacy" className="inline-flex min-h-11 items-center hover:underline sm:min-h-0">
-            Privacy
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-6">
+            <p>Some imagery is illustrative.</p>
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-ink sm:min-h-0">
+              Privacy
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

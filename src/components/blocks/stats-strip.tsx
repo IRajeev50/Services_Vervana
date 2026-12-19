@@ -31,8 +31,8 @@ export function StatsStrip() {
     <dl ref={ref} className="grid grid-cols-2 gap-6 md:grid-cols-4">
       {STATS.map((s) => (
         <div key={s.label} className="flex flex-col-reverse border-t border-line pt-4">
-          <dt className="mt-2 text-muted">{s.label}</dt>
-          <dd className="tabular font-display text-5xl font-semibold text-forest">
+          <dt className="mt-2 text-ink-2">{s.label}</dt>
+          <dd className="tabular font-display text-5xl font-medium text-ink">
             {typeof s.value === "number" ? <CountUp to={s.value} start={inView} /> : s.value}
           </dd>
         </div>

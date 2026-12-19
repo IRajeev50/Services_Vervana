@@ -15,7 +15,7 @@ function Select({ className, children, ...props }: React.ComponentProps<"select"
       </select>
       <ChevronDown
         aria-hidden="true"
-        className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+        className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink-2"
       />
     </div>
   );

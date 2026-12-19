@@ -23,7 +23,7 @@ export const metadata = pageMetadata({
 
 function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="text-link mt-10 inline-flex min-h-11 items-center gap-1">
+    <Link href={href} className="text-link mt-12 inline-flex min-h-11 items-center gap-1.5">
       {children} <ArrowRight aria-hidden="true" className="size-4" />
     </Link>
   );
@@ -34,7 +34,7 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <section aria-label="Platforms we work with" className="border-y border-line bg-white/50">
+      <section aria-label="Platforms we work with" className="border-b border-line">
         <div className="container-site py-8">
           <LogoStrip />
         </div>
@@ -42,16 +42,17 @@ export default function HomePage() {
 
       <section className="section" aria-labelledby="process-title">
         <div className="container-site">
-          <SectionHeading id="process-title" title="From indent to payment in one day." />
+          <SectionHeading id="process-title" eyebrow="The daily line" title="From indent to payment in one day." />
           <ProcessTimeline steps={HOME_STEPS} label="From indent to payment: six steps" />
           <MoreLink href="/how-we-work">Full process</MoreLink>
         </div>
       </section>
 
-      <section className="section bg-sand/60" aria-labelledby="supply-title">
+      <section className="section border-t border-line bg-surface-2" aria-labelledby="supply-title">
         <div className="container-site">
           <SectionHeading
             id="supply-title"
+            eyebrow="The range"
             title="Thirty-six SKUs. Your grades, your packs."
             intro={
               <p>
@@ -65,16 +66,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="delivery-title">
+      <section className="section border-t border-line" aria-labelledby="delivery-title">
         <div className="container-site">
-          <SectionHeading id="delivery-title" title="Three delivery points across Delhi NCR." />
+          <SectionHeading id="delivery-title" eyebrow="Delivery" title="Three delivery points across Delhi NCR." />
           <DeliveryPoints />
         </div>
       </section>
 
-      <section className="section bg-sand/60" aria-labelledby="quality-title">
+      <section className="section border-t border-line bg-surface-2" aria-labelledby="quality-title">
         <div className="container-site">
-          <SectionHeading id="quality-title" title="Quality in three gates." />
+          <SectionHeading id="quality-title" eyebrow="Quality" title="Quality in three gates." />
           <QualityGates />
           <MoreLink href="/quality">How we handle quality</MoreLink>
         </div>
@@ -88,18 +89,19 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="section" aria-labelledby="audience-title">
+      <section className="section border-t border-line" aria-labelledby="audience-title">
         <div className="container-site">
-          <SectionHeading id="audience-title" title="Who we work with." />
+          <SectionHeading id="audience-title" eyebrow="Buyers" title="Who we work with." />
           <AudienceTiles />
         </div>
       </section>
 
-      <section className="section border-t border-line bg-white/60" aria-labelledby="enquiry-title">
+      <section className="section border-t border-line bg-surface-2" aria-labelledby="enquiry-title">
         <div className="container-site grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading
               id="enquiry-title"
+              eyebrow="Contact"
               title="Start a supply conversation."
               intro={<p>Tell us what you buy and where you deliver. We reply within one working day.</p>}
             />

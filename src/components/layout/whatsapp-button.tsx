@@ -12,7 +12,7 @@ export function WhatsAppButton() {
       aria-label="Message Vervana on WhatsApp"
       data-event="whatsapp_click"
       data-location="floating"
-      className="fixed bottom-5 right-5 z-30 inline-flex size-14 items-center justify-center rounded-full bg-forest text-cream shadow-[var(--shadow-card)] transition-colors hover:bg-[color-mix(in_srgb,var(--forest),black_8%)]"
+      className="fixed bottom-5 right-5 z-30 inline-flex size-14 items-center justify-center rounded-full bg-olive-deep text-bg shadow-[var(--shadow-lift)] transition-colors duration-[120ms] hover:bg-[color-mix(in_srgb,var(--olive-deep),black_8%)]"
     >
       <WhatsAppIcon />
     </a>

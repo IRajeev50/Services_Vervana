@@ -42,7 +42,7 @@ export default function AboutPage() {
           </div>
           <ul className="mt-12 flex flex-wrap gap-3" aria-label="Credentials">
             {CREDENTIALS.map((c) => (
-              <li key={c} className="rounded-full border border-line bg-white px-4 py-2 font-medium text-forest">
+              <li key={c} className="rounded-full border border-line bg-surface px-4 py-2 font-medium text-ink">
                 {c}
               </li>
             ))}
@@ -50,13 +50,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-sand/60" aria-labelledby="milestones-title">
+      <section className="section bg-surface-2" aria-labelledby="milestones-title">
         <div className="container-site">
           <SectionHeading id="milestones-title" title="Milestones." />
           <ol className="grid gap-6 md:grid-cols-3">
             {MILESTONES.map((m) => (
-              <li key={m.when} className="border-t-2 border-leaf pt-5">
-                <p className="tabular font-display text-2xl font-semibold text-forest">{m.when}</p>
+              <li key={m.when} className="border-t-2 border-olive pt-5">
+                <p className="tabular font-display text-2xl font-medium text-ink">{m.when}</p>
                 <p className="mt-2 text-ink/85">{m.what}</p>
               </li>
             ))}

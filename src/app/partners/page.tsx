@@ -25,13 +25,13 @@ function Block({
   tinted?: boolean;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={tinted ? "section bg-sand/60" : "section"}>
+    <section id={id} aria-labelledby={`${id}-title`} className={tinted ? "section bg-surface-2" : "section"}>
       <div className="container-site grid gap-6 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
-          <h2 id={`${id}-title`} className="text-forest">
+          <h2 id={`${id}-title`} className="text-ink">
             {title}
           </h2>
-          {sub && <p className="mt-4 font-display text-xl font-medium text-leaf">{sub}</p>}
+          {sub && <p className="mt-4 font-display text-xl font-medium text-olive">{sub}</p>}
         </Reveal>
         <div className="prose-width text-lg text-ink/85 lg:col-span-7">{children}</div>
       </div>

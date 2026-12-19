@@ -28,7 +28,7 @@ export default function SupplyPage() {
               <li key={c.id}>
                 <a
                   href={`#${c.id}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-[0.9375rem] hover:border-leaf"
+                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-4 text-[0.9375rem] hover:border-olive"
                 >
                   {c.name}
                 </a>
@@ -43,10 +43,10 @@ export default function SupplyPage() {
           {CATEGORIES.map((c) => (
             <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`}>
               <div className="mb-6 flex items-baseline justify-between gap-4">
-                <h2 id={`${c.id}-title`} className="text-forest">
+                <h2 id={`${c.id}-title`} className="text-ink">
                   {c.name}
                 </h2>
-                <p className="tabular shrink-0 text-sm text-muted">
+                <p className="tabular shrink-0 text-sm text-ink-2">
                   {c.skus.length} SKU{c.skus.length === 1 ? "" : "s"}
                 </p>
               </div>
@@ -56,7 +56,7 @@ export default function SupplyPage() {
         </div>
       </div>
 
-      <section className="section bg-sand/60" aria-labelledby="grades-title">
+      <section className="section bg-surface-2" aria-labelledby="grades-title">
         <div className="container-site">
           <SectionHeading
             id="grades-title"
@@ -70,12 +70,12 @@ export default function SupplyPage() {
           />
           <ul className="grid gap-6 md:grid-cols-2">
             <li className="card p-6 md:p-8">
-              <h3 className="text-forest">A grade</h3>
-              <p className="mt-3 text-muted">Retail and platform shelf standard.</p>
+              <h3 className="text-ink">A grade</h3>
+              <p className="mt-3 text-ink-2">Retail and platform shelf standard.</p>
             </li>
             <li className="card p-6 md:p-8">
-              <h3 className="text-forest">B grade</h3>
-              <p className="mt-3 text-muted">Volume, processing and price-led programmes.</p>
+              <h3 className="text-ink">B grade</h3>
+              <p className="mt-3 text-ink-2">Volume, processing and price-led programmes.</p>
             </li>
           </ul>
         </div>

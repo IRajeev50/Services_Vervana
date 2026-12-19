@@ -10,11 +10,11 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="border-b border-line pb-14 pt-10 md:pb-20 md:pt-16">
+    <section className="border-b border-line pb-16 pt-12 md:pb-24 md:pt-20">
       <div className="container-site hero-stagger">
-        <p className="eyebrow mb-4">{eyebrow}</p>
-        <h1 className="max-w-[20ch] text-forest">{title}</h1>
-        {intro && <p className="prose-width mt-6 text-lg text-ink/85">{intro}</p>}
+        <p className="eyebrow mb-6">{eyebrow}</p>
+        <h1 className="max-w-[18ch] text-ink">{title}</h1>
+        {intro && <p className="prose-width mt-8 text-lg text-ink-2">{intro}</p>}
         {children}
       </div>
     </section>

@@ -19,15 +19,15 @@ export function SectionHeading({
   as?: "h2" | "h3";
 }) {
   return (
-    <Reveal className={cn("mb-10 md:mb-14", className)}>
+    <Reveal className={cn("mb-12 md:mb-16", className)}>
       {eyebrow && (
-        <p className={cn("eyebrow mb-3", tone === "dark" && "text-cream/80")}>{eyebrow}</p>
+        <p className={cn("eyebrow mb-4", tone === "dark" && "text-night-olive")}>{eyebrow}</p>
       )}
-      <Tag id={id} className={cn("max-w-[22ch]", tone === "dark" ? "text-cream" : "text-forest")}>
+      <Tag id={id} className={cn("max-w-[20ch]", tone === "dark" ? "text-night-ink" : "text-ink")}>
         {title}
       </Tag>
       {intro && (
-        <div className={cn("prose-width mt-5", tone === "dark" ? "text-cream/85" : "text-muted")}>
+        <div className={cn("prose-width mt-6", tone === "dark" ? "text-night-ink-2" : "text-ink-2")}>
           {intro}
         </div>
       )}

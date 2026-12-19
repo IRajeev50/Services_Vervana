@@ -33,18 +33,18 @@ export default function HowWeWorkPage() {
         </div>
       </section>
 
-      <section className="section bg-sand/60" aria-labelledby="docs-title">
+      <section className="section bg-surface-2" aria-labelledby="docs-title">
         <div className="container-site">
           <SectionHeading id="docs-title" title="Indent, PO, GRN." />
           <ul className="grid gap-6 md:grid-cols-3">
             {DOCS.map((d) => (
               <li key={d.title} className="card p-6 md:p-8">
-                <h3 className="text-forest">{d.title}</h3>
-                <p className="mt-3 text-muted">{d.body}</p>
+                <h3 className="text-ink">{d.title}</h3>
+                <p className="mt-3 text-ink-2">{d.body}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-8 rounded-[var(--radius)] border-l-4 border-leaf bg-white px-6 py-5 font-medium">
+          <p className="mt-8 rounded-[8px] border-l-4 border-olive bg-surface px-6 py-5 font-medium">
             If a PO line is cut, the stock moves through our own channel. You carry no liability.
           </p>
         </div>
@@ -57,30 +57,30 @@ export default function HowWeWorkPage() {
         </div>
       </section>
 
-      <section className="section bg-sand/60">
+      <section className="section bg-surface-2">
         <div className="container-site grid gap-14 lg:grid-cols-2">
           <div>
             <SectionHeading id="inbox-title" title="What lands in your inbox." className="mb-8 md:mb-8" />
             <ul className="space-y-3" aria-labelledby="inbox-title">
               {PAPERWORK.map((p) => (
                 <li key={p} className="flex items-center gap-3">
-                  <Check aria-hidden="true" className="size-5 shrink-0 text-leaf" />
+                  <Check aria-hidden="true" className="size-5 shrink-0 text-olive" />
                   {p}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 font-medium text-forest">Your accounts team has nothing to chase.</p>
+            <p className="mt-6 font-medium text-ink">Your accounts team has nothing to chase.</p>
           </div>
           <div>
             <SectionHeading id="packs-title" title="Pack formats." className="mb-8 md:mb-8" />
             <ul className="flex flex-wrap gap-2" aria-labelledby="packs-title">
               {PACK_FORMATS.map((p) => (
-                <li key={p} className="rounded-full border border-line bg-white px-4 py-2 text-[0.9375rem]">
+                <li key={p} className="rounded-full border border-line bg-surface px-4 py-2 text-[0.9375rem]">
                   {p}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-muted">Pack, label and barcode are set to your platform&apos;s specification.</p>
+            <p className="mt-6 text-ink-2">Pack, label and barcode are set to your platform&apos;s specification.</p>
           </div>
         </div>
       </section>

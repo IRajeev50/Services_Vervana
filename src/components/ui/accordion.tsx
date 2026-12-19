@@ -42,7 +42,7 @@ function AccordionContent({
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
     <AccordionPrimitive.Content className="overflow-hidden" {...props}>
-      <div className={cn("pb-4 text-muted", className)}>{children}</div>
+      <div className={cn("pb-4 text-ink-2", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }

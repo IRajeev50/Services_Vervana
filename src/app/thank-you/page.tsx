@@ -14,7 +14,7 @@ export default function ThankYouPage() {
     <section className="section">
       <div className="container-site hero-stagger">
         <p className="eyebrow mb-4">Enquiry received</p>
-        <h1 className="max-w-[18ch] text-forest">Thank you. We have your enquiry.</h1>
+        <h1 className="max-w-[18ch] text-ink">Thank you. We have your enquiry.</h1>
         <p className="prose-width mt-6 text-lg text-ink/85">
           We reply within one working day. If it is urgent, message us on WhatsApp.
         </p>

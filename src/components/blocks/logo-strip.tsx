@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function LogoStrip({ height = 24, className }: { height?: number; className?: string }) {
   return (
     <div className={cn("flex flex-wrap items-center gap-x-10 gap-y-4", className)}>
-      <p className="eyebrow text-muted">Working with</p>
+      <p className="mono text-ink-2">Working with</p>
       <ul className="flex items-center gap-10">
         {PLATFORMS.map((p) => (
           <li key={p.name}>

@@ -52,22 +52,22 @@ export default function SourcingPage() {
           <ul className="grid gap-6 md:grid-cols-2">
             {CHANNELS.map((c) => (
               <li key={c.title} className="card p-6 md:p-8">
-                <h3 className="text-forest">{c.title}</h3>
-                <p className="mt-3 text-muted">{c.body}</p>
+                <h3 className="text-ink">{c.title}</h3>
+                <p className="mt-3 text-ink-2">{c.body}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section bg-sand/60" aria-labelledby="regions-title">
+      <section className="section bg-surface-2" aria-labelledby="regions-title">
         <div className="container-site">
           <SectionHeading id="regions-title" title="Growing regions." />
           <dl className="grid gap-x-10 sm:grid-cols-2">
             {REGIONS.map((r) => (
               <div key={r.crop} className="border-t border-line py-5">
-                <dt className="font-display text-xl font-medium text-forest">{r.crop}</dt>
-                <dd className="mt-1 text-muted">{r.where}</dd>
+                <dt className="font-display text-xl font-medium text-ink">{r.crop}</dt>
+                <dd className="mt-1 text-ink-2">{r.where}</dd>
               </div>
             ))}
           </dl>
@@ -81,15 +81,15 @@ export default function SourcingPage() {
               id="programme-title"
               eyebrow="Partner programme"
               title="For FPOs, FPCs and aggregators."
-              intro={<p className="font-display text-xl font-medium text-leaf">Open for more, working with a few.</p>}
+              intro={<p className="font-display text-xl font-medium text-olive">Open for more, working with a few.</p>}
             />
           </div>
           <div className="lg:col-span-7">
-            <h3 className="text-forest">What we offer</h3>
+            <h3 className="text-ink">What we offer</h3>
             <ul className="mt-5 space-y-3">
               {OFFER.map((o) => (
                 <li key={o} className="flex items-center gap-3 text-lg">
-                  <Check aria-hidden="true" className="size-5 shrink-0 text-leaf" />
+                  <Check aria-hidden="true" className="size-5 shrink-0 text-olive" />
                   {o}
                 </li>
               ))}
@@ -98,7 +98,7 @@ export default function SourcingPage() {
         </div>
       </section>
 
-      <section className="section bg-sand/60" aria-labelledby="traders-title">
+      <section className="section bg-surface-2" aria-labelledby="traders-title">
         <div className="container-site">
           <SectionHeading
             id="traders-title"

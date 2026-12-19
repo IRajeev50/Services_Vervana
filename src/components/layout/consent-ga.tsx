@@ -39,7 +39,7 @@ export function ConsentGA({ gaId }: { gaId: string }) {
         <div
           role="region"
           aria-label="Analytics consent"
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-[16px] border border-line bg-cream p-5 shadow-[var(--shadow-card)]"
+          className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-[8px] border border-line bg-bg p-5 shadow-[var(--shadow-lift)]"
         >
           <p className="text-sm">
             We use Google Analytics cookies to understand which pages are useful. Is that okay?

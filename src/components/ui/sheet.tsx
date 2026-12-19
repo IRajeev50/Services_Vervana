@@ -21,14 +21,14 @@ function SheetContent({
       <SheetPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/40" />
       <SheetPrimitive.Content
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex h-full w-[min(88vw,360px)] flex-col gap-6 border-l border-line bg-cream p-6 shadow-[var(--shadow-card)]",
+          "fixed inset-y-0 right-0 z-50 flex h-full w-[min(88vw,360px)] flex-col gap-6 border-l border-line bg-bg p-6 shadow-[var(--shadow-lift)]",
           className,
         )}
         {...props}
       >
         {children}
         <SheetPrimitive.Close
-          className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-sand"
+          className="absolute right-4 top-4 inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-surface-2"
           aria-label="Close menu"
         >
           <X aria-hidden="true" className="size-5" />
