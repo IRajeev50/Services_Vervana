@@ -13,7 +13,7 @@ This guide is written for someone who can edit text files but does not write cod
 - **shadcn-style UI primitives** (button, input, sheet, accordion…) in `src/components/ui/`, built on Radix
 - **motion** for the few animations, all switched off for visitors who ask for reduced motion
 - **React Hook Form + Zod** for the enquiry form, **Resend** for email
-- **Vercel Analytics** (cookieless). Optional Google Analytics 4 with a consent banner.
+- **No third-party hosting lock-in:** runs on any Node.js server. Analytics is off unless you add a Google Analytics 4 ID, which then shows a consent banner.
 
 ## 2. Folder map
 
@@ -80,12 +80,12 @@ Today every photo slot shows a sand-coloured block labelled "placeholder". The l
 
 ## 6. Changing the WhatsApp number, email or phone
 
-- **WhatsApp:** set `NEXT_PUBLIC_WHATSAPP_NUMBER` in Vercel (digits only, with country code, e.g. `919812345678`), then redeploy. While it is missing or still `91XXXXXXXXXX`, every WhatsApp button stays hidden.
+- **WhatsApp:** set `NEXT_PUBLIC_WHATSAPP_NUMBER` in the env file (digits only, with country code, e.g. `919812345678`), then rebuild and restart (section 11). While it is missing or still `91XXXXXXXXXX`, every WhatsApp button stays hidden.
 - **Email, phone, address:** edit `CONTACT` in `src/content/site.ts`. Leave a value as `""` to hide it. The phone is empty today, so it is hidden.
 
 ## 7. Environment variables
 
-Set these in Vercel → Project → Settings → Environment Variables, for **Production** and **Preview**. A template is in `.env.example`.
+Put these in `.env.local` on your computer and in `.env.production.local` on the server (never commit those files). A template is in `.env.example`. Variables starting with `NEXT_PUBLIC_` are baked in at build time, so rebuild after changing them.
 
 | Name | What it is |
 |---|---|
@@ -95,7 +95,7 @@ Set these in Vercel → Project → Settings → Environment Variables, for **Pr
 | `LEADS_SHEET_WEBHOOK_URL` | Optional. Google Apps Script web-app URL that appends a row per enquiry |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | e.g. `919812345678` |
 | `NEXT_PUBLIC_SITE_URL` | `https://services.vervana.in` |
-| `NEXT_PUBLIC_GA_ID` | Optional. GA4 ID; turns on Google Analytics and its consent banner |
+| `NEXT_PUBLIC_GA_ID` | Optional. GA4 ID; turns on Google Analytics and its consent banner. Leave empty for no analytics |
 
 Resend asks you to add a few DNS records to verify the sending domain. Use a subdomain (e.g. `services.vervana.in`) so the root domain's MX, SPF and DKIM stay untouched.
 
@@ -147,15 +147,29 @@ npm run check:copy           # banned-word check
 npm run test:enquiry -- http://localhost:3000   # honeypot + rate limit test (needs the site running)
 ```
 
-## 11. Deploying
+## 11. Deploying (any Node.js server, no Vercel)
 
-1. Import this GitHub repo in Vercel (framework: Next.js, default settings).
-2. Add the environment variables from section 7 for Production and Preview.
-3. Vercel → Domains: add `services.vervana.in`.
-4. In **Hostinger DNS** add one record: type `CNAME`, host `services`, value `cname.vercel-dns.com`. **Do not touch MX, SPF, DKIM or the root domain**: email runs on Hostinger.
-5. Wait for Vercel to show the domain as valid and HTTPS as issued.
-6. In Google Search Console, add the property `services.vervana.in`, verify it with the DNS TXT record it gives you (add that in Hostinger too), then submit `https://services.vervana.in/sitemap.xml`.
-7. Send one real enquiry on the live site and confirm the email, the auto-reply and the Sheet row arrive.
+The site is a standard Node.js app. Any host that runs Node 20+ works: Hostinger's Node.js hosting or VPS, a cloud VM, or your own server.
+
+**Build and run on the server**
+```bash
+git clone https://github.com/IRajeev50/Services_Vervana.git && cd Services_Vervana
+npm ci
+cp .env.example .env.production.local   # fill in the real values
+npm run build
+cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/
+PORT=3000 node .next/standalone/server.js
+```
+Keep it running with a process manager, e.g. `npx pm2 start .next/standalone/server.js --name services-vervana` (set `PORT` in the environment), then `npx pm2 save`.
+
+**Put it on services.vervana.in**
+1. Point a web server (Nginx, Caddy, or the host's panel) at `http://127.0.0.1:3000` for `services.vervana.in`, with HTTPS (Let's Encrypt). Pass the `X-Forwarded-For` header so the form's rate limit sees real visitor IPs.
+2. In **Hostinger DNS**, add one record for the subdomain only: an `A` record, host `services`, value = your server's IP (or a `CNAME` if your host gives a hostname). **Do not touch MX, SPF, DKIM or the root domain**: email runs on Hostinger.
+3. Check that `https://services.vervana.in` loads with a valid certificate.
+4. In Google Search Console, add the property `services.vervana.in`, verify it with the DNS TXT record it gives you (add that in Hostinger too), then submit `https://services.vervana.in/sitemap.xml`.
+5. Send one real enquiry on the live site and confirm the email, the auto-reply and the Sheet row arrive.
+
+**Updating the site later:** `git pull && npm ci && npm run build`, copy `public` and `.next/static` into `.next/standalone` again as above, then `npx pm2 restart services-vervana`.
 
 ## 12. QA status
 

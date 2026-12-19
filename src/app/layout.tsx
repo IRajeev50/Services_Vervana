@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import "@/styles/globals.css";
 import { SITE } from "@/content/site";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -67,7 +66,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </MotionProvider>
         <WhatsAppButton />
         <AnalyticsListener />
-        <Analytics />
         {GA_ID && <ConsentGA gaId={GA_ID} />}
       </body>
     </html>

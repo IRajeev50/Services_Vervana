@@ -8,8 +8,8 @@ const KEY = "vv-analytics-consent";
 
 /**
  * GA4, loaded only after the visitor accepts. Rendered only when
- * NEXT_PUBLIC_GA_ID is set (see layout.tsx). Vercel Analytics is cookieless
- * and needs no banner.
+ * NEXT_PUBLIC_GA_ID is set (see layout.tsx). Without it the site loads no
+ * analytics at all and shows no banner.
  */
 export function ConsentGA({ gaId }: { gaId: string }) {
   const [consent, setConsent] = React.useState<"granted" | "denied" | null | undefined>(undefined);
