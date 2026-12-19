@@ -25,7 +25,7 @@ export default function SupplyPage() {
         intro="Twenty-four fruits and twelve vegetables, in the formats your platform runs. The list moves with the season; availability is confirmed on every indent."
         aside={<div className="hero-media"><HeroVisual /></div>}
       />
-      <div className="sticky top-[64px] z-30 border-b border-line bg-bg xl:top-[76px]">
+      <div className="sticky top-[var(--header-h)] z-30 border-b border-line bg-bg">
         <nav aria-label="Categories" className="container-site">
           <ul className="-mx-6 flex gap-2 overflow-x-auto px-6 py-3 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
             {CATEGORIES.map((c) => (

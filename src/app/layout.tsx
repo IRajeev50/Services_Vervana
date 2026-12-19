@@ -8,6 +8,7 @@ import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { AnalyticsListener } from "@/components/layout/analytics-listener";
 import { ConsentGA } from "@/components/layout/consent-ga";
 import { MotionProvider } from "@/components/blocks/motion-provider";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { ldString, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 
 const fraunces = Fraunces({
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <SiteFooter />
         </MotionProvider>
+        <SmoothScroll />
         <WhatsAppButton />
         <AnalyticsListener />
         {GA_ID && <ConsentGA gaId={GA_ID} />}

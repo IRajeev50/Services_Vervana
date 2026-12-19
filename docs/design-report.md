@@ -62,3 +62,24 @@ Performance dropped a few points on the photo-led pages. That's the cost of a la
    - confirmation of the email inbox and address
 4. **Faster first photo on phones.** If LCP matters more than size, crop the home plate to a separate 4:5 file for phones, instead of cropping the wide image.
 5. **Not built, on purpose:** modals, tabs, tooltips, sidebars and charts. This site has no content that needs them (see DESIGN.md §5).
+
+---
+
+## Update: Produce story (Agrumea base + Bucks accents)
+
+You found the editorial version too simple and picked this reference mix.
+
+- **Home:**
+  - The site opens on a pinned scroll story. A 3D ring of six fruits, one per category, turns as you scroll, and each category's name and SKUs appear beside it.
+  - A large sliding line of type follows: "Graded · Packed · On indent · Delhi NCR".
+  - The daily line is now numbered cards that stack as you scroll.
+  - A full-width market photo comes next.
+  - The range is shown as six bold colour panels, one per category, that also stack.
+- **How we work:** the daily line is a dial that turns as you scroll.
+- **Everywhere:** smooth wheel scrolling on desktop.
+- **On phones and with reduced motion:** everything falls back to static layouts. There's no pinning, the 3D becomes still images, and the dial becomes a list.
+- **QA:**
+  - Nothing spills off the edge at 360px or 1280px on any page, and there are no small tap targets.
+  - Keyboard, the mobile menu and the form all pass.
+  - Lighthouse mobile: home 100 performance and 100 accessibility; How we work 92 and 100.
+  - The banned-words check passes.

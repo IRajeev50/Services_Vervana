@@ -1,0 +1,228 @@
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
+import * as m from "motion/react-m";
+import { Button } from "@/components/ui/button";
+import { CATEGORIES } from "@/content/supply";
+import type { RingScene } from "./produce-ring-3d";
+
+const POSTER = "/images/hero/produce-ring.png";
+const STAGES = CATEGORIES.length; // one per fruit on the ring
+
+function webglAvailable() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Home hero as a pinned scroll story.
+ * First screen: headline, lede, action, and the produce ring (still image first).
+ * On ≥768px with WebGL and motion allowed, the ring goes live after first paint
+ * and the section pins: each scroll step turns the next category's fruit to the
+ * front and names it. Everyone else gets the static first screen.
+ */
+export function ScrollHero() {
+  const section = React.useRef<HTMLElement>(null);
+  const stage3d = React.useRef<HTMLDivElement>(null);
+  const ring = React.useRef<RingScene | null>(null);
+  const [live, setLive] = React.useState(false);
+  const [idx, setIdx] = React.useState(0); // 0 = intro, 1..STAGES = categories
+
+  React.useEffect(() => {
+    const el = stage3d.current;
+    if (!el) return;
+    const wide = window.matchMedia("(min-width: 768px)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const saveData = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection?.saveData;
+    if (!wide || reduce || saveData || !webglAvailable()) return;
+
+    let cancelled = false;
+    const still = new URLSearchParams(window.location.search).has("still");
+    const start = () => {
+      import("./produce-ring-3d")
+        .then(({ mountRing }) => {
+          if (cancelled || !stage3d.current) return;
+          ring.current = mountRing(stage3d.current, { still });
+          requestAnimationFrame(() => setLive(true));
+        })
+        .catch(() => {});
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+    };
+    const id = w.requestIdleCallback
+      ? w.requestIdleCallback(start, { timeout: 2500 })
+      : window.setTimeout(start, 1200);
+    return () => {
+      cancelled = true;
+      if (!w.requestIdleCallback) window.clearTimeout(id);
+      ring.current?.dispose();
+      ring.current = null;
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: section,
+    offset: ["start start", "end end"],
+  });
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (!live) return;
+    const s = Math.max(0, Math.min(STAGES - 1, p * (STAGES + 1) - 1)); // 0..STAGES-1 across the category steps
+    ring.current?.setProgress(s / (STAGES - 1));
+    const next = p < 1 / (STAGES + 1) ? 0 : 1 + Math.round(s);
+    setIdx((cur) => (cur === next ? cur : next));
+  });
+
+  const cat = idx > 0 ? CATEGORIES[idx - 1] : undefined;
+
+  return (
+    <section
+      ref={section}
+      aria-labelledby="hero-title"
+      className="relative"
+      style={live ? { height: `${100 + STAGES * 70}svh` } : undefined}
+    >
+      <div
+        className={
+          live
+            ? "sticky top-[var(--header-h)] h-[calc(100svh-var(--header-h))] overflow-hidden"
+            : "relative md:h-[calc(100svh-var(--header-h))] md:min-h-[600px]"
+        }
+      >
+        <div className="container-site relative grid h-full items-center gap-8 pb-10 pt-10 md:grid-cols-12 md:pb-0 md:pt-0">
+          {/* Text column */}
+          <div className="relative z-10 md:col-span-6 lg:col-span-5">
+            <m.div
+              className="hero-stagger"
+              initial={false}
+              animate={
+                idx === 0 ? { opacity: 1, y: 0 } : { opacity: 0, y: -24 }
+              }
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              inert={idx !== 0}
+            >
+              <p className="eyebrow mb-6">Fresh produce supply · Delhi NCR</p>
+              <h1 id="hero-title" className="max-w-[14ch] text-[clamp(2.75rem,5vw,4.75rem)] text-ink">
+                Farm gate to your dock. Graded, packed, on indent.
+              </h1>
+              <p className="prose-width mt-6 text-ink-2 lg:text-lead">
+                Vervana supplies fresh fruits and vegetables to quick-commerce
+                platforms and institutional kitchens in Delhi NCR — sourced
+                every morning, graded to your spec, packed under your barcode,
+                and delivered against your indent with clean paperwork.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button asChild size="lg">
+                  <Link
+                    href="/contact"
+                    data-event="cta_click"
+                    data-location="hero"
+                    data-label="Start a supply conversation"
+                  >
+                    Start a supply conversation
+                  </Link>
+                </Button>
+                <Link
+                  href="/how-we-work"
+                  data-event="cta_click"
+                  data-location="hero"
+                  data-label="See how we work"
+                  className="text-link inline-flex min-h-11 items-center gap-1.5"
+                >
+                  See how we work{" "}
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
+              </div>
+            </m.div>
+            <div className="pointer-events-none absolute inset-0 flex items-center">
+              <AnimatePresence initial={false}>
+                {cat && (
+                  <m.div
+                    key={cat.id}
+                    className="pointer-events-auto absolute inset-x-0"
+                    initial={{ opacity: 0, y: 32 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -32 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <p className="mono tabular text-olive">
+                      {String(idx).padStart(2, "0")} /{" "}
+                      {String(STAGES).padStart(2, "0")} · {cat.skus.length} SKUs
+                    </p>
+                    <p className="mt-4 font-display text-[clamp(3.5rem,8vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">
+                      {cat.name}
+                    </p>
+                    <ul
+                      className="mt-8 flex max-w-[34rem] flex-wrap gap-2"
+                      aria-label={`${cat.name} SKUs`}
+                    >
+                      {cat.skus.map((s) => (
+                        <li
+                          key={s}
+                          className="rounded-full border border-line-strong px-3 py-1 text-small text-ink"
+                        >
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={`/supply#${cat.id}`}
+                      className="text-link mt-8 inline-flex min-h-11 items-center gap-1.5"
+                    >
+                      Grades and packs{" "}
+                      <ArrowRight aria-hidden="true" className="size-4" />
+                    </Link>
+                  </m.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Ring column */}
+          <div className="hero-media relative -mx-6 aspect-[16/10] md:mx-0 md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[56%] lg:w-[62%]">
+            <Image
+              src={POSTER}
+              alt="Six fruits in a ring: an apple, a guava, an orange, a dragon fruit, a red bell pepper and a pomegranate"
+              fill
+              priority
+              fetchPriority="high"
+              quality={80}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className={`object-cover md:object-contain transition-opacity duration-[480ms] ${live ? "opacity-0" : "opacity-100"}`}
+            />
+            <div
+              ref={stage3d}
+              className={`absolute inset-0 transition-opacity duration-[480ms] ${live ? "opacity-100" : "opacity-0"}`}
+            />
+          </div>
+        </div>
+
+        {live && (
+          <ol
+            aria-hidden="true"
+            className="container-site absolute inset-x-0 bottom-8 flex gap-2"
+          >
+            {CATEGORIES.map((c, i) => (
+              <li
+                key={c.id}
+                className={`h-[3px] flex-1 rounded-full transition-colors duration-[240ms] ${idx - 1 >= i ? "bg-ink" : "bg-line-strong"}`}
+              />
+            ))}
+          </ol>
+        )}
+      </div>
+    </section>
+  );
+}

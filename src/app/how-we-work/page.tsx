@@ -5,6 +5,7 @@ import { PACK_FORMATS } from "@/content/supply";
 import { PageHero } from "@/components/blocks/page-hero";
 import { SectionHeading } from "@/components/blocks/section-heading";
 import { ProcessTimeline } from "@/components/blocks/process-timeline";
+import { ArcTimeline } from "@/components/blocks/arc-timeline";
 import { RiskTable } from "@/components/blocks/risk-table";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { SHOTS } from "@/content/images";
@@ -27,13 +28,18 @@ export default function HowWeWorkPage() {
         caption="A crate of lettuce"
       />
 
-      <section className="section" aria-labelledby="timeline-title">
-        <div className="container-site">
-          <h2 id="timeline-title" className="sr-only">
-            The daily line
-          </h2>
-          <ProcessTimeline steps={DAILY_LINE} label="The daily line, step by step" />
-        </div>
+      <section className="section lg:py-0" aria-labelledby="timeline-title">
+        <h2 id="timeline-title" className="sr-only">
+          The daily line
+        </h2>
+        <ArcTimeline
+          steps={DAILY_LINE}
+          fallback={
+            <div className="container-site">
+              <ProcessTimeline steps={DAILY_LINE} label="The daily line, step by step" />
+            </div>
+          }
+        />
       </section>
 
       <section className="section bg-surface-2" aria-labelledby="docs-title">

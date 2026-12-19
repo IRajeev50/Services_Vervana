@@ -3,13 +3,17 @@ import { ArrowRight } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { SHOW_STATS } from "@/content/site";
 import { HOME_STEPS } from "@/content/process";
-import { Hero } from "@/components/blocks/hero";
+import { ProofRow } from "@/components/blocks/hero";
+import { ScrollHero } from "@/components/blocks/scroll-hero";
+import { BigMarquee } from "@/components/blocks/big-marquee";
+import { StackSteps } from "@/components/blocks/stack-steps";
+import { CategoryPanels } from "@/components/blocks/category-panels";
+import { Plate } from "@/components/blocks/editorial-image";
+import { SHOTS } from "@/content/images";
 import { LogoStrip } from "@/components/blocks/logo-strip";
 import { SectionHeading } from "@/components/blocks/section-heading";
-import { ProcessTimeline } from "@/components/blocks/process-timeline";
 import { IndentCard } from "@/components/blocks/indent-card";
 import { NightDispatch } from "@/components/blocks/night-dispatch";
-import { CategoryGrid } from "@/components/blocks/category-grid";
 import { DeliveryPoints } from "@/components/blocks/delivery-points";
 import { QualityGates } from "@/components/blocks/quality-gates";
 import { StatsStrip } from "@/components/blocks/stats-strip";
@@ -34,7 +38,8 @@ function MoreLink({ href, children }: { href: string; children: React.ReactNode 
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <ScrollHero />
+      <ProofRow />
 
       <section aria-label="Platforms we work with" className="border-b border-line">
         <div className="container-site py-8">
@@ -42,23 +47,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="process-title">
-        <div className="container-site">
-          <div className="mb-16 grid items-center gap-12 lg:mb-24 lg:grid-cols-12">
-            <SectionHeading
-              id="process-title"
-              eyebrow="The daily line"
-              title="From indent to payment in one day."
-              className="mb-0 md:mb-0 lg:col-span-6"
-            />
-            <IndentCard className="lg:col-span-5 lg:col-start-8" />
+      <BigMarquee words={["Graded", "Packed", "On indent", "Delhi NCR"]} className="text-ink" />
+
+      <section className="section pt-0 md:pt-0" aria-labelledby="process-title">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+48px)]">
+              <SectionHeading
+                id="process-title"
+                eyebrow="The daily line"
+                title="From indent to payment in one day."
+                className="mb-10 md:mb-12"
+              />
+              <IndentCard />
+              <MoreLink href="/how-we-work">Full process</MoreLink>
+            </div>
           </div>
-          <ProcessTimeline steps={HOME_STEPS} label="From indent to payment: six steps" />
-          <MoreLink href="/how-we-work">Full process</MoreLink>
+          <div className="lg:col-span-7">
+            <StackSteps steps={HOME_STEPS} label="From indent to payment: six steps" />
+          </div>
         </div>
       </section>
 
-      <section className="section border-t border-line bg-surface-2" aria-labelledby="supply-title">
+      <Plate shot={SHOTS.mandiCrates} caption="Produce crates at a wholesale market" position="50% 45%" />
+
+      <section className="section" aria-labelledby="supply-title">
         <div className="container-site">
           <SectionHeading
             id="supply-title"
@@ -71,7 +84,9 @@ export default function HomePage() {
               </p>
             }
           />
-          <CategoryGrid />
+        </div>
+        <CategoryPanels />
+        <div className="container-site">
           <MoreLink href="/supply">See the full range</MoreLink>
         </div>
       </section>

@@ -38,6 +38,7 @@
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --maxw: 1440px;
+  --header-h: 64px;
 }
 
 @theme inline {
@@ -95,6 +96,12 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 76px;
+  }
 }
 
 @layer base {

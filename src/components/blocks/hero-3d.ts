@@ -34,7 +34,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 
 export type HeroScene = { dispose: () => void };
 
-function rand(seed: number) {
+export function rand(seed: number) {
   let s = seed;
   return () => {
     s = (s * 16807) % 2147483647;
@@ -43,7 +43,7 @@ function rand(seed: number) {
 }
 
 /** Apple skin: deep red with yellow-green shoulders and fine vertical streaks. */
-function skinTexture() {
+export function skinTexture() {
   const w = 1024;
   const h = 512;
   const c = document.createElement("canvas");
@@ -87,7 +87,7 @@ function skinTexture() {
   return t;
 }
 
-function shadowTexture() {
+export function shadowTexture() {
   const c = document.createElement("canvas");
   c.width = c.height = 256;
   const g = c.getContext("2d")!;
@@ -100,7 +100,7 @@ function shadowTexture() {
   return new CanvasTexture(c);
 }
 
-function appleGeometry() {
+export function appleGeometry() {
   const pts: Vector2[] = [];
   const n = 96;
   for (let i = 0; i <= n; i++) {
