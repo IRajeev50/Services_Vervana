@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import type { HeroScene } from "./hero-3d";
 
-const POSTER = "/images/hero/produce-poster-4x3.jpg";
+const POSTER = "/images/hero/produce-poster-4x3.png";
 
 function webglAvailable() {
   try {
@@ -56,7 +56,7 @@ export function HeroVisual() {
   }, []);
 
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-bg">
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px]">
       <Image
         src={POSTER}
         alt="A single red apple on a plain cream background, lit from the left"

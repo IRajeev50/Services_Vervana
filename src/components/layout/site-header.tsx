@@ -39,7 +39,7 @@ export function SiteHeader() {
       <div className="container-site flex h-[64px] items-center justify-between gap-6 lg:h-[76px]">
         <Wordmark />
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV.map((item) => (
               <li key={item.href}>
@@ -47,7 +47,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 items-center px-3 text-[0.9375rem] text-ink-2 transition-colors duration-[120ms] hover:text-ink",
+                    "inline-flex min-h-11 items-center whitespace-nowrap px-3 text-[0.9375rem] text-ink-2 transition-colors duration-[120ms] hover:text-ink",
                     isActive(item.href) && "text-ink underline decoration-rust decoration-2 underline-offset-[10px]",
                   )}
                 >
@@ -59,7 +59,7 @@ export function SiteHeader() {
         </nav>
 
         {/* Hidden on /contact so the form's button is the one primary button in view. */}
-        <div className={cn("hidden", pathname !== "/contact" && "lg:block")}>
+        <div className={cn("hidden", pathname !== "/contact" && "xl:block")}>
           <Button asChild size="sm">
             <Link href={PRIMARY_CTA.href} data-event="cta_click" data-location="header" data-label={PRIMARY_CTA.label}>
               {PRIMARY_CTA.label}
@@ -70,7 +70,7 @@ export function SiteHeader() {
         <Button
           variant="ghost"
           size="icon"
-          className="lg:hidden"
+          className="xl:hidden"
           ref={menuButton}
           aria-label="Open menu"
           aria-haspopup="dialog"
