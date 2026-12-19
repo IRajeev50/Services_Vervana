@@ -7,21 +7,22 @@
  * Bell Pepper counted as two SKUs) = 36 SKUs.
  */
 
+import { SHOTS, type Shot } from "./images";
+
 export type Category = {
   id: string; // used in links, e.g. /supply#apples
   name: string;
   skus: string[];
   homeChips: string[];
   kind: "fruit" | "vegetable";
-  // TODO: client photo. Add e.g. "/images/category-apples.jpg" when ready.
-  image?: string;
-  imageAlt?: string;
+  photo?: Shot; // stock photo slot, see content/images.ts
   imageLabel: string;
 };
 
 export const CATEGORIES: Category[] = [
   {
     id: "apples",
+    photo: SHOTS.catApples,
     name: "Apples & pome",
     kind: "fruit",
     skus: [
@@ -37,6 +38,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: "guava",
+    photo: SHOTS.catGuava,
     name: "Guava & tropical",
     kind: "fruit",
     skus: [
@@ -53,6 +55,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: "citrus",
+    photo: SHOTS.catCitrus,
     name: "Citrus",
     kind: "fruit",
     skus: ["Nagpur Orange", "Mausami (Sweet Lime)", "Lemon"],
@@ -61,6 +64,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: "exotics",
+    photo: SHOTS.catExotics,
     name: "Exotics",
     kind: "fruit",
     skus: [
@@ -76,6 +80,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: "vegetables",
+    photo: SHOTS.catVegetables,
     name: "Vegetables",
     kind: "vegetable",
     skus: [
@@ -97,6 +102,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: "seasonal",
+    photo: SHOTS.catSeasonal,
     name: "Seasonal",
     kind: "fruit",
     skus: ["Pomegranate", "Apple Ber"],

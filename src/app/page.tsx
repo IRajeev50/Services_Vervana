@@ -7,6 +7,8 @@ import { Hero } from "@/components/blocks/hero";
 import { LogoStrip } from "@/components/blocks/logo-strip";
 import { SectionHeading } from "@/components/blocks/section-heading";
 import { ProcessTimeline } from "@/components/blocks/process-timeline";
+import { IndentCard } from "@/components/blocks/indent-card";
+import { NightDispatch } from "@/components/blocks/night-dispatch";
 import { CategoryGrid } from "@/components/blocks/category-grid";
 import { DeliveryPoints } from "@/components/blocks/delivery-points";
 import { QualityGates } from "@/components/blocks/quality-gates";
@@ -42,7 +44,15 @@ export default function HomePage() {
 
       <section className="section" aria-labelledby="process-title">
         <div className="container-site">
-          <SectionHeading id="process-title" eyebrow="The daily line" title="From indent to payment in one day." />
+          <div className="mb-16 grid items-center gap-12 lg:mb-24 lg:grid-cols-12">
+            <SectionHeading
+              id="process-title"
+              eyebrow="The daily line"
+              title="From indent to payment in one day."
+              className="mb-0 md:mb-0 lg:col-span-6"
+            />
+            <IndentCard className="lg:col-span-5 lg:col-start-8" />
+          </div>
           <ProcessTimeline steps={HOME_STEPS} label="From indent to payment: six steps" />
           <MoreLink href="/how-we-work">Full process</MoreLink>
         </div>
@@ -80,6 +90,8 @@ export default function HomePage() {
           <MoreLink href="/quality">How we handle quality</MoreLink>
         </div>
       </section>
+
+      <NightDispatch />
 
       {SHOW_STATS && (
         <section className="section" aria-label="By the numbers">

@@ -2,6 +2,8 @@ import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/blocks/page-hero";
 import { SectionHeading } from "@/components/blocks/section-heading";
 import { CtaBand } from "@/components/blocks/cta-band";
+import { ShotImage } from "@/components/blocks/shot-image";
+import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
   title: "About Vervana Services Private Limited",
@@ -24,7 +26,8 @@ export default function AboutPage() {
       <PageHero eyebrow="About" title="A supply business built on daily discipline." />
 
       <section className="section" aria-label="Our story">
-        <div className="container-site">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
           <div className="prose-width space-y-6 text-lg text-ink/85">
             <p>
               Vervana Services Private Limited is a Delhi NCR fresh produce supply company, incorporated in
@@ -47,6 +50,10 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <ShotImage shot={SHOTS.heroProduce} label="Apple" sizes="(min-width: 1024px) 30vw, 100vw" />
+          </div>
         </div>
       </section>
 

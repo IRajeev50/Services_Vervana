@@ -16,6 +16,7 @@ export function MediaPlaceholder({
   className,
   imgClassName,
   quality = 72,
+  blurDataURL,
 }: {
   label: string;
   src?: string;
@@ -27,6 +28,7 @@ export function MediaPlaceholder({
   className?: string;
   imgClassName?: string;
   quality?: number;
+  blurDataURL?: string;
 }) {
   return (
     <div
@@ -42,6 +44,8 @@ export function MediaPlaceholder({
           priority={priority}
           fetchPriority={priority ? "high" : undefined}
           quality={quality}
+          placeholder={blurDataURL ? "blur" : "empty"}
+          blurDataURL={blurDataURL}
           sizes={sizes}
           className={cn("h-full w-full object-cover", imgClassName)}
         />

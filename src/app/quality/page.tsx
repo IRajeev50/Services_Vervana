@@ -3,6 +3,8 @@ import { PageHero } from "@/components/blocks/page-hero";
 import { SectionHeading } from "@/components/blocks/section-heading";
 import { QualityGates } from "@/components/blocks/quality-gates";
 import { CtaBand } from "@/components/blocks/cta-band";
+import { ShotImage } from "@/components/blocks/shot-image";
+import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
   title: "Quality & Compliance — Grading, Packing, GRN — Vervana",
@@ -41,7 +43,10 @@ export default function QualityPage() {
 
       <section className="section" aria-labelledby="gates-title">
         <div className="container-site">
-          <SectionHeading id="gates-title" title="Quality in three gates." />
+          <div className="mb-16 grid items-end gap-12 lg:grid-cols-12">
+            <SectionHeading id="gates-title" eyebrow="Three gates" title="Quality in three gates." className="mb-0 md:mb-0 lg:col-span-7" />
+            <ShotImage shot={SHOTS.gradingTable} label="Grading" sizes="(min-width: 1024px) 30vw, 100vw" className="rounded-[8px] lg:col-span-4 lg:col-start-9" />
+          </div>
           <QualityGates expanded />
         </div>
       </section>

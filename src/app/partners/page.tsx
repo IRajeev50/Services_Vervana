@@ -3,6 +3,8 @@ import { PageHero } from "@/components/blocks/page-hero";
 import { LogoStrip } from "@/components/blocks/logo-strip";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { Reveal } from "@/components/blocks/reveal";
+import { ShotImage } from "@/components/blocks/shot-image";
+import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
   title: "Who We Work With — Platforms, HoReCa, FPOs — Vervana",
@@ -64,6 +66,7 @@ export default function PartnersPage() {
           We buy at the farm gate and at Azadpur. If you aggregate produce and can grade to spec, we want to
           see your crop calendar.
         </p>
+        <ShotImage shot={SHOTS.packLine} label="Crate of greens" sizes="(min-width: 1024px) 30vw, 100vw" className="mt-10 max-w-sm rounded-[8px]" />
       </Block>
 
       <Block

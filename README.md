@@ -69,14 +69,14 @@ Open `src/content/supply.ts`.
 
 ## 5. Swapping photos
 
-Today every photo slot shows a sand-coloured block labelled "placeholder". The list of photos needed is in `public/images/README.md`.
+The site now uses licensed stock photos (Unsplash License, credits in `assets-src/photos/CREDITS.md`), graded to one warm look. The footer says "Some imagery is illustrative." Replace them with your own photos when you have them.
 
-1. Put the photo in `public/images/`, e.g. `public/images/category-apples.jpg`.
-2. **Category photos:** in `src/content/supply.ts`, add `image: "/images/category-apples.jpg",` to that category.
-3. **Hero photo:** in `src/components/blocks/hero.tsx`, add `src="/images/hero-produce.jpg"` and a description in `alt="…"` to the `MediaPlaceholder`.
-4. Next.js resizes and converts photos to AVIF/WebP automatically.
+1. Put the original photo in `assets-src/photos/` with the same file name as the one it replaces (for example `cat-apples.jpg`).
+2. Run `npm run images`. This crops, grades and compresses every photo into `public/images/shots/` and updates `src/content/image-manifest.json`.
+3. If the new photo shows something different, update its description (`alt`) in `src/content/images.ts`.
+4. The hero apple is a 3D model drawn in the browser. Its still image is `public/images/hero/produce-poster-4x3.jpg`.
 
-**Platform logos:** replace `public/logos/blinkit.svg` and `public/logos/zepto.svg` with the official files from each platform's brand kit, keeping the same file names. Do not add other platform logos.
+Never use cold-store or cold-chain photos.
 
 ## 6. Changing the WhatsApp number, email or phone
 

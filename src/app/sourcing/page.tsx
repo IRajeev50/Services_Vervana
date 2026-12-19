@@ -3,6 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/blocks/page-hero";
 import { SectionHeading } from "@/components/blocks/section-heading";
 import { CtaBand } from "@/components/blocks/cta-band";
+import { ShotImage } from "@/components/blocks/shot-image";
+import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
   title: "Sourcing — Azadpur Mandi & Growing-Region Partners — Vervana",
@@ -49,6 +51,7 @@ export default function SourcingPage() {
       <section className="section" aria-labelledby="how-title">
         <div className="container-site">
           <SectionHeading id="how-title" eyebrow="How we source" title="Two channels, one standard." />
+          <ShotImage shot={SHOTS.mandiCrates} label="Market crates" sizes="(min-width: 1440px) 1248px, 100vw" className="mb-12 rounded-[8px]" />
           <ul className="grid gap-6 md:grid-cols-2">
             {CHANNELS.map((c) => (
               <li key={c.title} className="card p-6 md:p-8">
@@ -62,8 +65,10 @@ export default function SourcingPage() {
 
       <section className="section bg-surface-2" aria-labelledby="regions-title">
         <div className="container-site">
+          <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
           <SectionHeading id="regions-title" title="Growing regions." />
-          <dl className="grid gap-x-10 sm:grid-cols-2">
+          <dl className="grid gap-x-10">
             {REGIONS.map((r) => (
               <div key={r.crop} className="border-t border-line py-5">
                 <dt className="font-display text-xl font-medium text-ink">{r.crop}</dt>
@@ -71,6 +76,11 @@ export default function SourcingPage() {
               </div>
             ))}
           </dl>
+          </div>
+          <div className="lg:col-span-6">
+            <ShotImage shot={SHOTS.farmGate} label="Orchard crates" sizes="(min-width: 1024px) 50vw, 100vw" />
+          </div>
+          </div>
         </div>
       </section>
 

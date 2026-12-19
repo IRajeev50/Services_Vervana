@@ -10,10 +10,11 @@ export function CategoryGrid() {
         <li key={c.id} className="group flex flex-col">
           <MediaPlaceholder
             label={c.imageLabel}
-            src={c.image}
-            alt={c.imageAlt}
-            width={800}
-            height={600}
+            src={c.photo?.src}
+            alt={c.photo?.alt}
+            blurDataURL={c.photo?.blurDataURL}
+            width={c.photo?.width ?? 800}
+            height={c.photo?.height ?? 600}
             className="rounded-[8px]"
             imgClassName="transition-transform duration-[480ms] ease-[var(--ease)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
