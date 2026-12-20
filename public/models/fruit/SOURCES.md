@@ -2,7 +2,7 @@
 
 Photoscanned 3D models, each made from photographs of a real fruit. Resized for the
 web: centred, longest side of the source's bounding box scaled to about 2 units, WebP textures. They load
-with three's `GLTFLoader`; dragonfruit-fresh.glb also needs its Meshopt decoder. The water drops are
+with three's `GLTFLoader`; dragonfruit-fresh.glb also needs its Meshopt decoder. The drops on the dragon fruit are
 added in code (`src/components/blocks/water-drops.ts`).
 
 | File | Source | Author | Licence | Changes |

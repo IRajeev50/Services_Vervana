@@ -15,7 +15,7 @@ export function dropMaterial(light: Vector3): ShaderMaterial {
   return new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uLight: { value: light.clone().normalize() }, uDark: { value: new Color("#1c0a06") } },
+    uniforms: { uLight: { value: light.clone().normalize() }, uDark: { value: new Color("#8a0f4c") } },
     vertexShader: /* glsl */ `
       varying vec3 vN;
       varying vec3 vAxis;
@@ -48,10 +48,10 @@ export function dropMaterial(light: Vector3): ShaderMaterial {
         float side = dot(n - vAxis * dot(n, vAxis), l);
         float shade = smoothstep(0.1, 0.9, side) * 0.2;
         float glow = smoothstep(0.0, 0.75, -side) * 0.62;
-        float rim = smoothstep(0.3, 0.0, vH) * 0.34;
-        float glint = smoothstep(0.942, 0.972, dot(n, normalize(l + v)));
+        float rim = smoothstep(0.3, 0.0, vH) * 0.42;
+        float glint = smoothstep(0.972, 0.99, dot(n, normalize(l + v))) * 0.9;
         float a = max(shade, rim) * (1.0 - glow);
-        vec3 c = uDark * a + vec3(1.0, 0.96, 0.9) * glow;
+        vec3 c = uDark * a + vec3(1.0, 0.86, 0.93) * glow;
         a = a + glow * 0.75;
         c = mix(c, vec3(1.0), glint);
         a = mix(a, 1.0, glint);
@@ -60,7 +60,7 @@ export function dropMaterial(light: Vector3): ShaderMaterial {
   });
 }
 
-/** Scatter drops over a loaded fruit: many fine beads, a few fat ones, none overlapping. */
+/** Scatter drops over a loaded fruit: clear, well-spaced beads of mixed size, no fine specks. */
 export function addDrops(fruit: Group, geo: BufferGeometry, mat: ShaderMaterial, count: number, seed: number) {
   const rnd = rand(seed);
   fruit.updateWorldMatrix(true, true);
@@ -100,8 +100,8 @@ export function addDrops(fruit: Group, geo: BufferGeometry, mat: ShaderMaterial,
     // Skip undersides, and stems or leaf tips (skin that does not face outward).
     if (n.y < -0.45 || n.dot(out) < 0.6) continue;
     const big = mats.length < count * 0.16;
-    const r = big ? 0.042 + rnd() * 0.04 : 0.011 + rnd() * rnd() * 0.03;
-    if (placed.some((d) => d.p.distanceToSquared(p) < (d.r + r) ** 2 * 1.15)) continue;
+    const r = big ? 0.058 + rnd() * 0.03 : 0.028 + rnd() * 0.022;
+    if (placed.some((d) => d.p.distanceToSquared(p) < (d.r + r) ** 2 * 1.9)) continue;
     q.setFromUnitVectors(up, n);
     turn.setFromAxisAngle(up, rnd() * Math.PI * 2);
     mats.push(new Matrix4().compose(p.clone(), q.clone().multiply(turn), new Vector3(r, r * 0.62, r * (1 + rnd() * 0.22))));

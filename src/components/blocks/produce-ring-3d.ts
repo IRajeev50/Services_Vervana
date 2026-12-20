@@ -125,7 +125,7 @@ export function mountRing(container: HTMLElement, opts: { still?: boolean; onRea
         fit(model, SIZE[name]);
         fruits[i].add(model);
         // Only the dragon fruit gets water drops; the rest keep their natural skin.
-        if (name === "dragonfruit-fresh") addDrops(fruits[i], dropGeo, dropMat, 230, 11 + i * 97);
+        if (name === "dragonfruit-fresh") addDrops(fruits[i], dropGeo, dropMat, 64, 11 + i * 97);
         frame(0);
         settle();
       },
