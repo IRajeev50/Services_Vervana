@@ -37,7 +37,7 @@ export type RingScene = { setProgress: (p: number) => void; dispose: () => void 
 export const RING_COUNT = 6;
 
 const MODELS = ["apple", "mango", "orange", "dragonfruit-fresh", "pepper", "pomegranate"];
-/** Largest dimension each fruit is scaled to, in scene units. */
+/** Longest side each fruit is scaled to, in scene units. */
 const SIZE: Record<string, number> = { apple: 1.8, mango: 2.05, orange: 1.7, "dragonfruit-fresh": 2.25, pepper: 1.85, pomegranate: 1.8 };
 const FLOOR = -0.8;
 
