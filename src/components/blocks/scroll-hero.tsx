@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { CATEGORIES } from "@/content/supply";
 import type { RingScene } from "./produce-ring-3d";
 
-const POSTER = "/images/hero/produce-ring-fresh.webp";
+const POSTER = "/images/hero/produce-ring-dragon-wet.webp";
 const STAGES = CATEGORIES.length; // one per fruit on the ring
 
 function webglAvailable() {
@@ -196,7 +196,7 @@ export function ScrollHero() {
           <div className="hero-media relative -mx-6 aspect-[16/10] md:mx-0 md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[50%] lg:w-[52%] xl:w-[54%]">
             <Image
               src={POSTER}
-              alt="Six freshly washed fruits in a ring: an apple, a mango, an orange, a dragon fruit, a red bell pepper and a pomegranate"
+              alt="Six fruits in a ring: an apple, a mango, an orange, a dragon fruit, a red bell pepper and a pomegranate"
               fill
               priority
               fetchPriority="high"

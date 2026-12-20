@@ -123,13 +123,9 @@ export function mountRing(container: HTMLElement, opts: { still?: boolean; onRea
         if (disposed) return;
         const model = gltf.scene;
         fit(model, SIZE[name]);
-        // Freshly washed: skin a little glossier, then water drops on top.
-        model.traverse((o) => {
-          const skin = (o as Mesh).material as MeshStandardMaterial | undefined;
-          if (skin) skin.roughness *= 0.8;
-        });
         fruits[i].add(model);
-        addDrops(fruits[i], dropGeo, dropMat, 230, 11 + i * 97);
+        // Only the dragon fruit gets water drops; the rest keep their natural skin.
+        if (name === "dragonfruit-fresh") addDrops(fruits[i], dropGeo, dropMat, 230, 11 + i * 97);
         frame(0);
         settle();
       },
