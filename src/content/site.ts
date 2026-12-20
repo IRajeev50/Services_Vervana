@@ -51,8 +51,10 @@ export const PRIMARY_CTA = {
 
 /** Platforms shown under "Working with". Only these two are allowed. */
 export const PLATFORMS = [
-  { name: "Hyperpure by Zomato", logo: "/logos/hyperpure.svg", width: 174, height: 24 },
-  { name: "Zepto", logo: "/logos/zepto.svg", width: 72, height: 24 },
+  // Official logo files, used with the owner's confirmation (20 Dec 2026). `scale` evens out
+  // their visual size: Hyperpure's mark has a second line ("by Zomato") under the wordmark.
+  { name: "Hyperpure by Zomato", logo: "/logos/hyperpure-official.png", width: 600, height: 168, scale: 1.6 },
+  { name: "Zepto", logo: "/logos/zepto-official.svg", width: 87, height: 28, scale: 1 },
 ] as const;
 
 /**
