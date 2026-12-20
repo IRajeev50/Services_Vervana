@@ -79,10 +79,11 @@ export function SiteFooter() {
                 <img
                   src={p.logo}
                   alt={p.name}
-                  width={Math.round((p.width * 20) / p.height)}
-                  height={20}
+                  width={Math.round((p.width * 20 * p.scale) / p.height)}
+                  height={Math.round(20 * p.scale)}
                   decoding="async"
-                  className="h-5 w-auto opacity-70 grayscale"
+                  className="w-auto opacity-75 grayscale"
+                  style={{ height: Math.round(20 * p.scale) }}
                 />
               </li>
             ))}
