@@ -108,7 +108,7 @@ export function SiteFooter() {
           <a className="underline underline-offset-2 hover:text-ink" href="https://sketchfab.com/3d-models/mango-free-download-2a818c5405d644ed9e700cd2c6ebd165">cglib.team</a>, orange by{" "}
           <a className="underline underline-offset-2 hover:text-ink" href="https://sketchfab.com/3d-models/mandarin-scan-63e3afa5aaf84935bb9245d94bb79c7d">Franco Pizzani</a>, bell pepper by{" "}
           <a className="underline underline-offset-2 hover:text-ink" href="https://sketchfab.com/3d-models/red-bell-pepper-7dceb5e3fa574027b6b8c6ffff8c980c">Meerschaum Digital</a>, dragon fruit by{" "}
-          <a className="underline underline-offset-2 hover:text-ink" href="https://sketchfab.com/3d-models/pitaya-photogrammetry-3c9b8a70a8c04a79bfa7eed4853ab424">Moshe Caine</a>, under{" "}
+          <a className="underline underline-offset-2 hover:text-ink" href="https://sketchfab.com/3d-models/dragon-fruit-dcb4f2a93635420084d3e351768759ab">Terrie Simmons-Ehrhardt</a>, under{" "}
           <a className="underline underline-offset-2 hover:text-ink" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Apple and pomegranate from{" "}
           <a className="underline underline-offset-2 hover:text-ink" href="https://polyhaven.com">Poly Haven</a> (CC0).
         </p>

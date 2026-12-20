@@ -28,15 +28,17 @@ import {
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { shadowTexture } from "./hero-3d";
+import { addDrops, dropGeometry, dropMaterial } from "./water-drops";
 
 export type RingScene = { setProgress: (p: number) => void; dispose: () => void };
 
 export const RING_COUNT = 6;
 
-const MODELS = ["apple", "mango", "orange", "dragonfruit", "pepper", "pomegranate"];
+const MODELS = ["apple", "mango", "orange", "dragonfruit-fresh", "pepper", "pomegranate"];
 /** Largest dimension each fruit is scaled to, in scene units. */
-const SIZE: Record<string, number> = { apple: 1.8, mango: 2.05, orange: 1.7, dragonfruit: 2.1, pepper: 1.85, pomegranate: 1.8 };
+const SIZE: Record<string, number> = { apple: 1.8, mango: 2.05, orange: 1.7, "dragonfruit-fresh": 2.25, pepper: 1.85, pomegranate: 1.8 };
 const FLOOR = -0.8;
 
 /** Scale a loaded model to `size`, centre it on x/z, and seat its base on the floor. */
@@ -111,7 +113,9 @@ export function mountRing(container: HTMLElement, opts: { still?: boolean; onRea
     settled += 1;
     if (settled === MODELS.length && !disposed) opts.onReady?.();
   };
-  const loader = new GLTFLoader();
+  const dropGeo = dropGeometry();
+  const dropMat = dropMaterial(key.position);
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   MODELS.forEach((name, i) => {
     loader.load(
       `/models/fruit/${name}.glb`,
@@ -119,7 +123,13 @@ export function mountRing(container: HTMLElement, opts: { still?: boolean; onRea
         if (disposed) return;
         const model = gltf.scene;
         fit(model, SIZE[name]);
+        // Freshly washed: skin a little glossier, then water drops on top.
+        model.traverse((o) => {
+          const skin = (o as Mesh).material as MeshStandardMaterial | undefined;
+          if (skin) skin.roughness *= 0.8;
+        });
         fruits[i].add(model);
+        addDrops(fruits[i], dropGeo, dropMat, 230, 11 + i * 97);
         frame(0);
         settle();
       },
@@ -164,7 +174,8 @@ export function mountRing(container: HTMLElement, opts: { still?: boolean; onRea
     spin += dt * 0.35;
     ring.rotation.y = -angle;
     fruits.forEach((f, i) => {
-      f.rotation.y = -0.5 + i + spin;
+      // The dragon fruit lies on its side: it keeps its fresh side to the viewer and sways.
+      f.rotation.y = MODELS[i] === "dragonfruit-fresh" ? angle + 0.25 + Math.sin(spin * 1.4) * 0.35 : -0.5 + i + spin;
     });
     renderer.render(scene, camera);
   }
