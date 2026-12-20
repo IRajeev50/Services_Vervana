@@ -54,7 +54,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -62,10 +62,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: ldString([organizationJsonLd(), websiteJsonLd()]) }}
-        />
+        {/* One object per script: some readers expect "@context" at the top level. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldString(organizationJsonLd()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldString(websiteJsonLd()) }} />
         <MotionProvider>
           <SiteHeader />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
