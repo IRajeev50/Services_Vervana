@@ -40,6 +40,10 @@ export function RegionMap({ fallback }: { fallback: React.ReactNode }) {
           touchZoom: !L.Browser.mobile,
           zoomControl: true,
           attributionControl: true,
+          zoomSnap: 0.25,
+          // Keep the view on the Delhi to Varanasi belt, well clear of any disputed border.
+          maxBounds: L.latLngBounds([22.5, 73.5], [31.2, 87.5]),
+          maxBoundsViscosity: 1,
         });
         // OpenStreetMap's own tiles: no key needed; the credit is required by its tile policy.
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -63,6 +67,8 @@ export function RegionMap({ fallback }: { fallback: React.ReactNode }) {
         });
         L.polyline(pts, { color: "#5e6e3c", weight: 2, dashArray: "4 8", opacity: 0.7 }).addTo(map);
         map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [40, 48], paddingBottomRight: [130, 48] });
+        // No zooming out past the fitted view.
+        map.setMinZoom(map.getZoom());
         setReady(true);
       },
       { rootMargin: "300px 0px" },
