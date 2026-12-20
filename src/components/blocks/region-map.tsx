@@ -38,13 +38,14 @@ export function RegionMap({ fallback }: { fallback: React.ReactNode }) {
           // On touch screens one-finger drags must scroll the page, not the map.
           dragging: !L.Browser.mobile,
           touchZoom: !L.Browser.mobile,
-          zoomControl: true,
+          zoomControl: false,
           attributionControl: true,
           zoomSnap: 0.25,
-          // Keep the view on the Delhi to Varanasi belt, well clear of any disputed border.
-          maxBounds: L.latLngBounds([22.5, 73.5], [31.2, 87.5]),
+          // Keep the view on the Delhi to Varanasi belt, south of 29.7°N so no disputed border is ever in view.
+          maxBounds: L.latLngBounds([21.0, 73.5], [29.7, 87.5]),
           maxBoundsViscosity: 1,
         });
+        L.control.zoom({ position: "topright" }).addTo(map);
         // OpenStreetMap's own tiles: no key needed; the credit is required by its tile policy.
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 12,
