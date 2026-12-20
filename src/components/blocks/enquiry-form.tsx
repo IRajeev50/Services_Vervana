@@ -95,7 +95,7 @@ export function EnquiryForm({ idPrefix = "enq" }: { idPrefix?: string }) {
     setServerError(null);
     setShowSummary(false);
     try {
-      const res = await fetch("/api/enquiry", {
+      const res = await fetch(process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT || "/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

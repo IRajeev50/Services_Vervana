@@ -9,7 +9,8 @@
     "lint": "eslint",
     "check:copy": "bash scripts/check-copy.sh",
     "test:enquiry": "node scripts/test-enquiry.mjs",
-    "images": "node scripts/process-images.mjs"
+    "images": "node scripts/process-images.mjs",
+    "build:static": "bash scripts/build-static.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",
