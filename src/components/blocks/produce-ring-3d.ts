@@ -1,6 +1,6 @@
 /**
  * Home scroll story: a ring of six photoscanned fruits, one per category slot
- * (apple, pear, orange, dragon fruit, bell pepper, pomegranate).
+ * (apple, mango, orange, dragon fruit, bell pepper, pomegranate).
  * Scroll progress (0..1) turns the ring so each fruit comes to the front in turn.
  * Models: public/models/fruit/*.glb (sources and licences in SOURCES.md there).
  * Loaded only after first paint, at 768px and up, with WebGL, without reduced motion.
@@ -34,18 +34,18 @@ export type RingScene = { setProgress: (p: number) => void; dispose: () => void 
 
 export const RING_COUNT = 6;
 
-const MODELS = ["apple", "pear", "orange", "dragonfruit", "pepper", "pomegranate"];
-/** Largest dimension each fruit is scaled to, in scene units (pear reads small, so a touch more). */
-const SIZE: Record<string, number> = { apple: 1.8, pear: 2.3, orange: 1.7, dragonfruit: 2.1, pepper: 1.85, pomegranate: 1.8 };
+const MODELS = ["apple", "mango", "orange", "dragonfruit", "pepper", "pomegranate"];
+/** Largest dimension each fruit is scaled to, in scene units. */
+const SIZE: Record<string, number> = { apple: 1.8, mango: 2.05, orange: 1.7, dragonfruit: 2.1, pepper: 1.85, pomegranate: 1.8 };
 const FLOOR = -0.8;
 
 /** Scale a loaded model to `size`, centre it on x/z, and seat its base on the floor. */
 function fit(obj: Object3D, size: number) {
-  const box = new Box3().setFromObject(obj);
+  const box = new Box3().setFromObject(obj, true); // precise: rotated scans have loose quick bounds
   const dim = box.getSize(new Vector3());
   const k = size / Math.max(dim.x, dim.y, dim.z);
   obj.scale.multiplyScalar(k);
-  box.setFromObject(obj);
+  box.setFromObject(obj, true);
   const c = box.getCenter(new Vector3());
   obj.position.x -= c.x;
   obj.position.z -= c.z;
