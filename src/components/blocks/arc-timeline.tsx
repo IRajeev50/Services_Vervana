@@ -76,7 +76,7 @@ export function ArcTimeline({ steps, fallback }: { steps: Step[]; fallback: Reac
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span
-                    className={`mt-1 whitespace-nowrap font-display text-h3 transition-colors duration-500 ${i === active ? "text-night-ink" : "text-night-ink-2/60"}`}
+                    className={`mt-1 whitespace-nowrap font-display text-h3 transition-colors duration-500 ${i === active ? "text-night-ink" : "text-night-ink-2/90"}`}
                   >
                     {st.title}
                   </span>
@@ -110,7 +110,7 @@ export function ArcTimeline({ steps, fallback }: { steps: Step[]; fallback: Reac
                 <p className="mono tabular relative" style={{ color: `color-mix(in oklab, ${aura} 70%, var(--night-ink))` }}>
                   Step {active + 1} of {steps.length}
                 </p>
-                <p className="aura-title relative mx-auto mt-4 max-w-[14ch] font-display text-[clamp(3.25rem,6.6vw,6.25rem)] font-medium leading-[0.95] tracking-[-0.03em]">
+                <p className="aura-title relative mx-auto mt-4 -mb-[0.18em] max-w-[14ch] pb-[0.18em] font-display text-[clamp(3.25rem,6.6vw,6.25rem)] font-medium leading-[0.95] tracking-[-0.03em]">
                   {s.title}
                 </p>
                 <p className="prose-width relative mx-auto mt-6 text-lead text-night-ink/90">{s.body}</p>
