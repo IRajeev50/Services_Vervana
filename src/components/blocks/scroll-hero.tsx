@@ -54,8 +54,11 @@ export function ScrollHero() {
       import("./produce-ring-3d")
         .then(({ mountRing }) => {
           if (cancelled || !stage3d.current) return;
-          ring.current = mountRing(stage3d.current, { still });
-          requestAnimationFrame(() => setLive(true));
+          // The poster stays up until every scanned fruit has loaded.
+          ring.current = mountRing(stage3d.current, {
+            still,
+            onReady: () => requestAnimationFrame(() => setLive(true)),
+          });
         })
         .catch(() => {});
     };
@@ -193,7 +196,7 @@ export function ScrollHero() {
           <div className="hero-media relative -mx-6 aspect-[16/10] md:mx-0 md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[50%] lg:w-[52%] xl:w-[54%]">
             <Image
               src={POSTER}
-              alt="Six fruits in a ring: an apple, a guava, an orange, a dragon fruit, a red bell pepper and a pomegranate"
+              alt="Six fruits in a ring: an apple, a pear, an orange, a dragon fruit, a red bell pepper and a pomegranate"
               fill
               priority
               fetchPriority="high"

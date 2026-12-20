@@ -103,6 +103,14 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
+        <p className="container-site pb-6 text-label leading-relaxed text-ink-2">
+          3D fruit scans, resized and recoloured for this site: orange by{" "}
+          <a className="underline underline-offset-2 hover:text-ink" href="https://sketchfab.com/3d-models/mandarin-scan-63e3afa5aaf84935bb9245d94bb79c7d">Franco Pizzani</a>, bell pepper by{" "}
+          <a className="underline underline-offset-2 hover:text-ink" href="https://sketchfab.com/3d-models/red-bell-pepper-7dceb5e3fa574027b6b8c6ffff8c980c">Meerschaum Digital</a>, dragon fruit by{" "}
+          <a className="underline underline-offset-2 hover:text-ink" href="https://sketchfab.com/3d-models/pitaya-photogrammetry-3c9b8a70a8c04a79bfa7eed4853ab424">Moshe Caine</a>, under{" "}
+          <a className="underline underline-offset-2 hover:text-ink" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Apple, pear and pomegranate from{" "}
+          <a className="underline underline-offset-2 hover:text-ink" href="https://polyhaven.com">Poly Haven</a> (CC0).
+        </p>
       </div>
     </footer>
   );
