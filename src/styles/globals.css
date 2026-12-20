@@ -336,3 +336,7 @@
   font-family: var(--font-sans);
   background: var(--surface);
 }
+/* Tone OpenStreetMap tiles toward the cream palette */
+.leaflet-tile-pane {
+  filter: grayscale(0.55) sepia(0.28) brightness(1.04) contrast(0.92);
+}

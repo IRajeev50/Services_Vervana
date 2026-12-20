@@ -11,10 +11,10 @@ export const MAP_PINS = [
 ] as const;
 
 /**
- * Real map (OpenStreetMap data, CARTO light tiles) with a pin per city.
+ * Real map (OpenStreetMap tiles, toned to the site palette) with a pin per city.
  * Leaflet and the tiles load only when the map scrolls into view, so the page's
  * first load is unaffected. Until then, and without JavaScript, `fallback` shows.
- * Scroll-wheel zoom is off so the page scrolls normally over the map.
+ * Wheel zoom is off, and on touch screens dragging is off, so the page always scrolls over the map.
  */
 export function RegionMap({ fallback }: { fallback: React.ReactNode }) {
   const box = React.useRef<HTMLDivElement>(null);
@@ -35,15 +35,17 @@ export function RegionMap({ fallback }: { fallback: React.ReactNode }) {
         if (cancelled || !box.current) return;
         map = L.map(box.current, {
           scrollWheelZoom: false,
+          // On touch screens one-finger drags must scroll the page, not the map.
+          dragging: !L.Browser.mobile,
+          touchZoom: !L.Browser.mobile,
           zoomControl: true,
           attributionControl: true,
         });
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        // OpenStreetMap's own tiles: no key needed; the credit is required by its tile policy.
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 12,
           minZoom: 4,
-          subdomains: "abcd",
-          attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         }).addTo(map);
         const pts = MAP_PINS.map((p) => L.latLng(p.lat, p.lng));
         MAP_PINS.forEach((p) => {
