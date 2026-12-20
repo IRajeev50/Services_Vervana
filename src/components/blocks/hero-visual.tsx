@@ -16,8 +16,8 @@ function webglAvailable() {
 }
 
 /**
- * Hero visual. The static poster is the LCP image and what mobile,
- * reduced-motion and no-WebGL visitors see. On ≥768px with WebGL, the 3D
+ * Hero visual. The static poster is the LCP image and what reduced-motion,
+ * data-saver and no-WebGL visitors see. With WebGL (phones included), the 3D
  * apple loads after first paint (idle) and fades in over the poster.
  */
 export function HeroVisual() {
@@ -27,10 +27,9 @@ export function HeroVisual() {
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const wide = window.matchMedia("(min-width: 768px)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (!wide || reduce || saveData || !webglAvailable()) return;
+    if (reduce || saveData || !webglAvailable()) return;
 
     let scene: HeroScene | null = null;
     let cancelled = false;
