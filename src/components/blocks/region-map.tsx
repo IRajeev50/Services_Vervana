@@ -62,7 +62,7 @@ export function RegionMap({ fallback }: { fallback: React.ReactNode }) {
           }).addTo(map!);
         });
         L.polyline(pts, { color: "#5e6e3c", weight: 2, dashArray: "4 8", opacity: 0.7 }).addTo(map);
-        map.fitBounds(L.latLngBounds(pts), { padding: [56, 56] });
+        map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [40, 48], paddingBottomRight: [130, 48] });
         setReady(true);
       },
       { rootMargin: "300px 0px" },
