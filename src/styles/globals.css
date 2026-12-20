@@ -304,3 +304,35 @@
     }
   }
 }
+
+/* Region map pins (Leaflet divIcon) */
+.vv-pin {
+  position: relative;
+}
+.vv-pin-dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--olive-deep);
+  box-shadow: 0 0 0 6px rgba(94, 110, 60, 0.22), 0 2px 6px rgba(48, 38, 25, 0.35);
+}
+.vv-pin-label {
+  position: absolute;
+  left: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--surface);
+}

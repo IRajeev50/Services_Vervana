@@ -1,0 +1,87 @@
+"use client";
+
+import * as React from "react";
+import type { Map as LeafletMap } from "leaflet";
+
+/** Real coordinates (city centres) for the cities we supply. */
+export const MAP_PINS = [
+  { label: "Delhi NCR", lat: 28.6139, lng: 77.209 },
+  { label: "Lucknow", lat: 26.8467, lng: 80.9462 },
+  { label: "Varanasi", lat: 25.3176, lng: 82.9739 },
+] as const;
+
+/**
+ * Real map (OpenStreetMap data, CARTO light tiles) with a pin per city.
+ * Leaflet and the tiles load only when the map scrolls into view, so the page's
+ * first load is unaffected. Until then, and without JavaScript, `fallback` shows.
+ * Scroll-wheel zoom is off so the page scrolls normally over the map.
+ */
+export function RegionMap({ fallback }: { fallback: React.ReactNode }) {
+  const box = React.useRef<HTMLDivElement>(null);
+  const [ready, setReady] = React.useState(false);
+
+  React.useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let map: LeafletMap | null = null;
+    let cancelled = false;
+
+    const io = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const L = (await import("leaflet")).default;
+        await import("leaflet/dist/leaflet.css");
+        if (cancelled || !box.current) return;
+        map = L.map(box.current, {
+          scrollWheelZoom: false,
+          zoomControl: true,
+          attributionControl: true,
+        });
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+          maxZoom: 12,
+          minZoom: 4,
+          subdomains: "abcd",
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        }).addTo(map);
+        const pts = MAP_PINS.map((p) => L.latLng(p.lat, p.lng));
+        MAP_PINS.forEach((p) => {
+          L.marker([p.lat, p.lng], {
+            title: p.label,
+            alt: p.label,
+            keyboard: false,
+            icon: L.divIcon({
+              className: "vv-pin",
+              html: `<span class="vv-pin-dot"></span><span class="vv-pin-label">${p.label}</span>`,
+              iconSize: [18, 18],
+              iconAnchor: [9, 9],
+            }),
+          }).addTo(map!);
+        });
+        L.polyline(pts, { color: "#5e6e3c", weight: 2, dashArray: "4 8", opacity: 0.7 }).addTo(map);
+        map.fitBounds(L.latLngBounds(pts), { padding: [56, 56] });
+        setReady(true);
+      },
+      { rootMargin: "300px 0px" },
+    );
+    io.observe(el);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+      map?.remove();
+    };
+  }, []);
+
+  return (
+    <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] border border-line bg-surface">
+      <div
+        ref={box}
+        role="img"
+        aria-label="Map of North India with pins at Delhi NCR, Lucknow and Varanasi, the cities we supply"
+        className="absolute inset-0 z-0"
+      />
+      {!ready && <div className="absolute inset-0 z-10">{fallback}</div>}
+    </div>
+  );
+}
