@@ -58,7 +58,7 @@ Performance dropped a few points on the photo-led pages. That's the cost of a la
    - a "scale" photo
    - phone and WhatsApp numbers
    - privacy text
-   - official Blinkit and Zepto logo files
+   - official Hyperpure by Zomato and Zepto logo files
    - confirmation of the email inbox and address
 4. **Faster first photo on phones.** If LCP matters more than size, crop the home plate to a separate 4:5 file for phones, instead of cropping the wide image.
 5. **Not built, on purpose:** modals, tabs, tooltips, sidebars and charts. This site has no content that needs them (see DESIGN.md §5).

@@ -46,7 +46,7 @@ src/
   styles/globals.css    Colours, fonts, spacing
 public/
   images/README.md      List of photos still needed
-  logos/                Blinkit and Zepto logos (text placeholders today)
+  logos/                Hyperpure by Zomato and Zepto logos (text placeholders today)
 scripts/                QA scripts (copy check, form test)
 screenshots/            Mobile (390×844) and desktop (1440×900) captures of every page
 ```

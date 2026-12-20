@@ -7,7 +7,7 @@ import { Reveal } from "@/components/blocks/reveal";
 export const metadata = pageMetadata({
   title: "Who We Work With — Platforms, HoReCa, FPOs — Vervana",
   description:
-    "Working with Blinkit and Zepto. HoReCa kitchens, FPO and FPC sourcing partnerships and programmes: open for more, working with a few.",
+    "Working with Hyperpure by Zomato and Zepto. HoReCa kitchens, FPO and FPC sourcing partnerships and programmes: open for more, working with a few.",
   path: "/partners",
 });
 
@@ -44,7 +44,7 @@ export default function PartnersPage() {
     <>
       <PageHero eyebrow="Partners" title="Who we work with." />
 
-      <Block id="platforms" title="Working with Blinkit and Zepto.">
+      <Block id="platforms" title="Working with Hyperpure by Zomato and Zepto.">
         <p>
           Regular demand, platform-spec packs, and delivery as per platform SOPs. One vendor contact, one dispatch line,
           one invoice trail.

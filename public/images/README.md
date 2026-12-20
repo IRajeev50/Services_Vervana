@@ -16,7 +16,7 @@ Do **not** use stock photos of other companies' produce lines.
 | `quality-pack.jpg` | 800×600 | Pack check |
 | `quality-gate.jpg` | 800×600 | Gate inspection |
 | `og-home.jpg` etc. | 1200×630 | Social share images (optional; a generated one is used today) |
-| `../logos/blinkit.svg` | — | Official Blinkit logo (currently a text placeholder) |
+| `../logos/hyperpure.svg` | — | Official Hyperpure by Zomato logo (currently a text placeholder) |
 | `../logos/zepto.svg` | — | Official Zepto logo (currently a text placeholder) |
 
 How to swap a photo: see "Swapping photos" in the main README.

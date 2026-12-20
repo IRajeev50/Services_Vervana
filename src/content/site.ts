@@ -51,7 +51,7 @@ export const PRIMARY_CTA = {
 
 /** Platforms shown under "Working with". Only these two are allowed. */
 export const PLATFORMS = [
-  { name: "Blinkit", logo: "/logos/blinkit.svg", width: 88, height: 24 },
+  { name: "Hyperpure by Zomato", logo: "/logos/hyperpure.svg", width: 174, height: 24 },
   { name: "Zepto", logo: "/logos/zepto.svg", width: 72, height: 24 },
 ] as const;
 
