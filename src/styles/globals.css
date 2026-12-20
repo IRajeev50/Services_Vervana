@@ -340,3 +340,48 @@
 .leaflet-tile-pane {
   filter: grayscale(0.55) sepia(0.28) brightness(1.04) contrast(0.92);
 }
+
+/* How we work: the aura dial stage (arc-timeline.tsx). --aura is set per step. */
+.aura-stage { --aura: #e89a3c; }
+.aura-glow {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--aura) 55%, transparent), color-mix(in oklab, var(--aura) 18%, transparent) 55%, transparent 100%);
+  filter: blur(40px);
+  transition: background 0.9s ease;
+  animation: aura-breathe 7s ease-in-out infinite;
+}
+.aura-halo {
+  background: conic-gradient(from 0deg, transparent 0 20%, color-mix(in oklab, var(--aura) 45%, transparent) 30%, transparent 45% 70%, color-mix(in oklab, var(--aura) 30%, transparent) 82%, transparent 92%);
+  mask: radial-gradient(closest-side, transparent 70%, #000 72%, #000 76%, transparent 80%);
+  filter: blur(6px);
+  opacity: 0.9;
+  animation: aura-spin 24s linear infinite;
+}
+.aura-dust {
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgb(243 235 221 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 78% 14%, rgb(243 235 221 / 0.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 64% 72%, rgb(243 235 221 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 30% 80%, rgb(243 235 221 / 0.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 52%, rgb(243 235 221 / 0.3), transparent 60%),
+    radial-gradient(1px 1px at 46% 36%, rgb(243 235 221 / 0.3), transparent 60%),
+    radial-gradient(1px 1px at 6% 62%, rgb(243 235 221 / 0.35), transparent 60%);
+  animation: aura-drift 18s ease-in-out infinite alternate;
+}
+.aura-number {
+  color: transparent;
+  -webkit-text-stroke: 1.25px color-mix(in oklab, var(--aura) 26%, transparent);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--aura) 10%, transparent), transparent 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.aura-title {
+  background: linear-gradient(180deg, var(--night-ink) 35%, color-mix(in oklab, var(--aura) 70%, var(--night-ink)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 36px color-mix(in oklab, var(--aura) 35%, transparent));
+}
+@keyframes aura-breathe { 0%,100% { transform: scale(1); opacity: .85 } 50% { transform: scale(1.08); opacity: 1 } }
+@keyframes aura-spin { to { transform: rotate(360deg) } }
+@keyframes aura-drift { to { transform: translate3d(0,-24px,0) } }
+@media (prefers-reduced-motion: reduce) { .aura-glow, .aura-halo, .aura-dust { animation: none } }
