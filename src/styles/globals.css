@@ -286,6 +286,25 @@
 .hero-media {
   animation: fade-scale 600ms var(--ease) both;
 }
+/* The still hero image drifts gently, so the first screen still moves where the
+   3D ring can't run (no WebGL, data saver) or while its fruit loads. */
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-0.6deg);
+  }
+}
+.hero-float {
+  animation: hero-float 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-float {
+    animation: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   @keyframes fade-up {
     from {

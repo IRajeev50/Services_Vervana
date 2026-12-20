@@ -3,7 +3,8 @@
  * (apple, mango, orange, dragon fruit, bell pepper, pomegranate).
  * Scroll progress (0..1) turns the ring so each fruit comes to the front in turn.
  * Models: public/models/fruit/*.glb (sources and licences in SOURCES.md there).
- * Loaded only after first paint, at 768px and up, with WebGL, without reduced motion.
+ * Loaded only after first paint, with WebGL, without reduced motion or data saver.
+ * On phones (`auto`), the ring turns by itself instead of following scroll.
  */
 import {
   ACESFilmicToneMapping,
@@ -56,9 +57,19 @@ function fit(obj: Object3D, size: number) {
 
 /* ---------- scene ---------- */
 
-export function mountRing(container: HTMLElement, opts: { still?: boolean; onReady?: () => void } = {}): RingScene {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+export function mountRing(
+  container: HTMLElement,
+  opts: { still?: boolean; auto?: boolean; onReady?: () => void; onFail?: () => void } = {},
+): RingScene {
+  let renderer: WebGLRenderer;
+  try {
+    renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+  } catch (e) {
+    // Some phones report WebGL but can't create a context: keep the still image.
+    opts.onFail?.();
+    throw e;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, opts.auto ? 1.5 : 1.75));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.95;
@@ -166,6 +177,7 @@ export function mountRing(container: HTMLElement, opts: { still?: boolean; onRea
   io.observe(container);
 
   function frame(dt: number) {
+    if (opts.auto) target += dt * 0.32; // about one fruit to the front every 3 seconds
     angle += (target - angle) * Math.min(1, dt * 6);
     spin += dt * 0.35;
     ring.rotation.y = -angle;

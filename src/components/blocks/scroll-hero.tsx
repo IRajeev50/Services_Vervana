@@ -25,28 +25,33 @@ function webglAvailable() {
 /**
  * Home hero as a pinned scroll story.
  * First screen: headline, lede, action, and the produce ring (still image first).
- * On ≥768px with WebGL and motion allowed, the ring goes live after first paint
- * and the section pins: each scroll step turns the next category's fruit to the
- * front and names it. Everyone else gets the static first screen.
+ * With WebGL and motion allowed, the ring goes live after first paint.
+ * ≥768px: the section pins and each scroll step turns the next category's fruit
+ * to the front and names it.
+ * Phones: no pinning (it fights touch scrolling); the ring turns slowly on its own.
+ * Reduced motion, data saver or no WebGL: the still image, which floats gently.
  */
 export function ScrollHero() {
   const section = React.useRef<HTMLElement>(null);
   const stage3d = React.useRef<HTMLDivElement>(null);
   const ring = React.useRef<RingScene | null>(null);
   const [live, setLive] = React.useState(false);
+  const [wide, setWide] = React.useState(false); // ≥768px: the pinned scroll story
   const [idx, setIdx] = React.useState(0); // 0 = intro, 1..STAGES = categories
+  const story = live && wide;
 
   React.useEffect(() => {
     const el = stage3d.current;
     if (!el) return;
-    const wide = window.matchMedia("(min-width: 768px)").matches;
+    const isWide = window.matchMedia("(min-width: 768px)").matches;
+    setWide(isWide);
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     const saveData = (
       navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection?.saveData;
-    if (!wide || reduce || saveData || !webglAvailable()) return;
+    if (reduce || saveData || !webglAvailable()) return;
 
     let cancelled = false;
     const still = new URLSearchParams(window.location.search).has("still");
@@ -57,10 +62,13 @@ export function ScrollHero() {
           // The poster stays up until every scanned fruit has loaded.
           ring.current = mountRing(stage3d.current, {
             still,
+            auto: !isWide,
             onReady: () => requestAnimationFrame(() => setLive(true)),
           });
         })
-        .catch(() => {});
+        .catch(() => {
+          /* keep the poster */
+        });
     };
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
@@ -81,7 +89,7 @@ export function ScrollHero() {
     offset: ["start start", "end end"],
   });
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (!live) return;
+    if (!story) return;
     const s = Math.max(0, Math.min(STAGES - 1, p * (STAGES + 1) - 1)); // 0..STAGES-1 across the category steps
     ring.current?.setProgress(s / (STAGES - 1));
     const next = p < 1 / (STAGES + 1) ? 0 : 1 + Math.round(s);
@@ -95,11 +103,11 @@ export function ScrollHero() {
       ref={section}
       aria-labelledby="hero-title"
       className="relative"
-      style={live ? { height: `${100 + STAGES * 70}svh` } : undefined}
+      style={story ? { height: `${100 + STAGES * 70}svh` } : undefined}
     >
       <div
         className={
-          live
+          story
             ? "sticky top-[var(--header-h)] h-[calc(100svh-var(--header-h))] overflow-hidden"
             : "relative md:h-[calc(100svh-var(--header-h))] md:min-h-[600px]"
         }
@@ -193,7 +201,8 @@ export function ScrollHero() {
           </div>
 
           {/* Ring column */}
-          <div className="hero-media relative -mx-6 aspect-[16/10] md:mx-0 md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[50%] lg:w-[52%] xl:w-[54%]">
+          {/* Phones: the whole ring in a 4:3 box (the poster is square, so cover cropped the fruit). */}
+          <div className="hero-media relative -mx-6 aspect-[4/3] sm:mx-0 md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[50%] lg:w-[52%] xl:w-[54%]">
             <Image
               src={POSTER}
               alt="Six fruits in a ring: an apple, a mango, an orange, a dragon fruit with water drops, a red bell pepper and a pomegranate"
@@ -202,7 +211,7 @@ export function ScrollHero() {
               fetchPriority="high"
               quality={80}
               sizes="(min-width: 768px) 50vw, 100vw"
-              className={`object-cover md:object-contain transition-opacity duration-[480ms] ${live ? "opacity-0" : "opacity-100"}`}
+              className={`hero-float object-contain transition-opacity duration-[480ms] ${live ? "opacity-0" : "opacity-100"}`}
             />
             <div
               ref={stage3d}
@@ -211,7 +220,7 @@ export function ScrollHero() {
           </div>
         </div>
 
-        {live && (
+        {story && (
           <ol
             aria-hidden="true"
             className="container-site absolute inset-x-0 bottom-5 flex gap-2"
