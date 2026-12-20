@@ -12,7 +12,6 @@ import { Plate } from "@/components/blocks/editorial-image";
 import { SHOTS } from "@/content/images";
 import { LogoStrip } from "@/components/blocks/logo-strip";
 import { SectionHeading } from "@/components/blocks/section-heading";
-import { IndentCard } from "@/components/blocks/indent-card";
 import { NightDispatch } from "@/components/blocks/night-dispatch";
 import { DeliveryPoints } from "@/components/blocks/delivery-points";
 import { QualityGates } from "@/components/blocks/quality-gates";
@@ -23,7 +22,7 @@ import { LazyEnquiryForm } from "@/components/blocks/lazy-enquiry-form";
 export const metadata = pageMetadata({
   title: "Fresh Fruit & Vegetable Supply, Delhi NCR — Vervana",
   description:
-    "Graded, packed fresh fruits and vegetables for quick-commerce platforms and institutional kitchens in Delhi NCR, delivered against your daily indent.",
+    "Fresh fruits and vegetables for quick-commerce platforms and institutional kitchens across Delhi NCR, Varanasi and Lucknow: sourced to demand, held to quality norms, delivered as per platform SOPs.",
   path: "/",
 });
 
@@ -47,7 +46,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <BigMarquee words={["Graded", "Packed", "On indent", "Delhi NCR"]} className="text-ink" />
+      <BigMarquee words={["Sourced to demand", "Held to norms", "Right time, right place"]} className="text-ink" />
 
       <section className="section pt-0 md:pt-0" aria-labelledby="process-title">
         <div className="container-site grid gap-12 lg:grid-cols-12">
@@ -55,16 +54,21 @@ export default function HomePage() {
             <div className="lg:sticky lg:top-[calc(var(--header-h)+48px)]">
               <SectionHeading
                 id="process-title"
-                eyebrow="The daily line"
-                title="From indent to payment in one day."
-                className="mb-10 md:mb-12"
+                eyebrow="How supply works"
+                title="From demand to delivery."
+                intro={
+                  <p>
+                    The quick-commerce platforms we work with send regular demand. We source to it, keep
+                    quality inventory to their norms, and deliver as per their SOPs.
+                  </p>
+                }
+                className="mb-0 md:mb-0"
               />
-              <IndentCard />
-              <MoreLink href="/how-we-work">Full process</MoreLink>
+              <MoreLink href="/how-we-work">How we work</MoreLink>
             </div>
           </div>
           <div className="lg:col-span-7">
-            <StackSteps steps={HOME_STEPS} label="From indent to payment: six steps" />
+            <StackSteps steps={HOME_STEPS} label="From demand to delivery: four steps" />
           </div>
         </div>
       </section>
@@ -95,7 +99,7 @@ export default function HomePage() {
 
       <section className="section" aria-labelledby="delivery-title">
         <div className="container-site">
-          <SectionHeading id="delivery-title" eyebrow="Delivery" title="Three delivery points across Delhi NCR." />
+          <SectionHeading id="delivery-title" eyebrow="Delivery" title="Delivering across Delhi NCR, Varanasi and Lucknow." />
           <DeliveryPoints />
         </div>
       </section>

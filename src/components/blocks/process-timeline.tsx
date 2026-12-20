@@ -27,7 +27,7 @@ export function ProcessTimeline({ steps, label = "Process steps" }: { steps: Ste
         className={cn(
           "relative grid border-l border-line pl-6",
           "md:-mx-12 md:flex md:snap-x md:snap-mandatory md:gap-4 md:overflow-x-auto md:border-l-0 md:px-12 md:pb-4",
-          "lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0",
+          "lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0",
         )}
       >
         {steps.map((s, i) => (

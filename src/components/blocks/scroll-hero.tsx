@@ -115,13 +115,12 @@ export function ScrollHero() {
             >
               <p className="eyebrow mb-6">Fresh produce supply · Delhi NCR</p>
               <h1 id="hero-title" className="max-w-[14ch] text-[clamp(2.75rem,5vw,4.75rem)] text-ink md:[@media(max-height:820px)]:text-[clamp(2.5rem,4vw,3.75rem)]">
-                Farm gate to your dock. Graded, packed, on indent.
+                Farm gate to your dock. Right time, right place.
               </h1>
               <p className="prose-width mt-6 text-ink-2 lg:text-lead">
-                Vervana supplies fresh fruits and vegetables to quick-commerce
-                platforms and institutional kitchens in Delhi NCR — sourced
-                every morning, graded to your spec, packed under your barcode,
-                and delivered against your indent with clean paperwork.
+                Vervana supplies fresh fruits and vegetables to quick-commerce platforms and institutional
+                kitchens across Delhi NCR, Varanasi and Lucknow. We source to your regular demand, hold
+                quality inventory to your norms, and deliver as per your SOPs.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Button asChild size="lg">

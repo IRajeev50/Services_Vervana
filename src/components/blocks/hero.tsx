@@ -1,9 +1,9 @@
 
 const PROOF = [
-  { label: "Indent", value: "~1:00 AM, SKU-wise" },
+  { label: "Demand", value: "Regular, from Q-com platforms" },
   { label: "Sourcing", value: "Azadpur and growing regions" },
-  { label: "Dispatch", value: "Same day, to your CPC" },
-  { label: "Payment", value: "~7 days, against GRN" },
+  { label: "Quality", value: "Inventory held to platform norms" },
+  { label: "Delivery", value: "Delhi NCR, Varanasi, Lucknow" },
 ];
 
 /** The four facts a buyer checks first, as a hairline row under the hero. */

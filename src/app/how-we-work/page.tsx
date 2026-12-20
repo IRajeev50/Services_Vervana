@@ -1,19 +1,17 @@
-import { Check } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
-import { DAILY_LINE, DOCS, PAPERWORK } from "@/content/process";
+import { DAILY_LINE } from "@/content/process";
 import { PACK_FORMATS } from "@/content/supply";
 import { PageHero } from "@/components/blocks/page-hero";
 import { SectionHeading } from "@/components/blocks/section-heading";
 import { ProcessTimeline } from "@/components/blocks/process-timeline";
 import { ArcTimeline } from "@/components/blocks/arc-timeline";
-import { RiskTable } from "@/components/blocks/risk-table";
 import { CtaBand } from "@/components/blocks/cta-band";
 import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
-  title: "How We Supply Quick Commerce — Indent to GRN — Vervana",
+  title: "How We Supply Quick Commerce — Demand to Delivery — Vervana",
   description:
-    "How a day moves through Vervana's supply line: indent at 1 am, sourcing at Azadpur, grading, packing, PO, dispatch, GRN and payment.",
+    "How Vervana supplies quick-commerce platforms: regular demand in, sourcing against it, quality inventory held to platform norms, delivery at the right time and place as per platform SOPs.",
   path: "/how-we-work",
 });
 
@@ -21,9 +19,9 @@ export default function HowWeWorkPage() {
   return (
     <>
       <PageHero
-        eyebrow="The daily line"
-        title="One day, one indent, one GRN."
-        intro="Every morning starts the night before. This is exactly how a day moves through our chain — and where the risk sits."
+        eyebrow="How we work"
+        title="From demand to delivery."
+        intro="The quick-commerce platforms we work with send us regular demand. We source to it, keep quality inventory to their norms, and deliver at the right time and place, as per their SOPs."
         inset={SHOTS.packLine}
         caption="A crate of lettuce"
       />
@@ -36,49 +34,20 @@ export default function HowWeWorkPage() {
           steps={DAILY_LINE}
           fallback={
             <div className="container-site">
-              <ProcessTimeline steps={DAILY_LINE} label="The daily line, step by step" />
+              <ProcessTimeline steps={DAILY_LINE} label="How supply works, step by step" />
             </div>
           }
         />
       </section>
 
-      <section className="section bg-surface-2" aria-labelledby="docs-title">
-        <div className="container-site">
-          <SectionHeading id="docs-title" title="Indent, PO, GRN." />
-          <ul className="grid gap-6 md:grid-cols-3">
-            {DOCS.map((d) => (
-              <li key={d.title} className="border-t border-line-strong pt-6">
-                <h3 className="text-ink">{d.title}</h3>
-                <p className="mt-3 text-ink-2">{d.body}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 rounded-[8px] border-l-4 border-olive bg-surface px-6 py-5 font-medium">
-            If a PO line is cut, the stock moves through our own channel. You carry no liability.
-          </p>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="moves-title">
-        <div className="container-site">
-          <SectionHeading id="moves-title" title="When a line moves." />
-          <RiskTable />
-        </div>
-      </section>
-
-      <section className="section bg-surface-2">
+      <section className="section bg-surface-2" aria-labelledby="packs-title">
         <div className="container-site grid gap-14 lg:grid-cols-2">
           <div>
-            <SectionHeading id="inbox-title" title="What lands in your inbox." className="mb-8 md:mb-8" />
-            <ul className="space-y-3" aria-labelledby="inbox-title">
-              {PAPERWORK.map((p) => (
-                <li key={p} className="flex items-center gap-3">
-                  <Check aria-hidden="true" className="size-5 shrink-0 text-olive" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 font-medium text-ink">Your accounts team has nothing to chase.</p>
+            <SectionHeading id="sop-title" title="As per your SOPs." className="mb-8 md:mb-8" />
+            <p className="prose-width text-ink-2">
+              Every platform runs its own receiving rules. We follow them: pack, label, barcode, delivery
+              window and location are set by your SOP, not ours.
+            </p>
           </div>
           <div>
             <SectionHeading id="packs-title" title="Pack formats." className="mb-8 md:mb-8" />

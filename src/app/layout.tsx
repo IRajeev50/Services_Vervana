@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s — Vervana",
   },
   description:
-    "Vervana supplies graded, packed fresh fruits and vegetables to quick-commerce platforms and institutional kitchens in Delhi NCR, against your daily indent.",
+    "Vervana supplies fresh fruits and vegetables to quick-commerce platforms and institutional kitchens across Delhi NCR, Varanasi and Lucknow, sourced to demand and delivered as per platform SOPs.",
   applicationName: "Vervana Services",
   formatDetection: { telephone: false, email: false, address: false },
 };

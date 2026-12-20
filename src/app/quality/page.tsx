@@ -6,9 +6,9 @@ import { CtaBand } from "@/components/blocks/cta-band";
 import { SHOTS } from "@/content/images";
 
 export const metadata = pageMetadata({
-  title: "Quality & Compliance — Grading, Packing, GRN — Vervana",
+  title: "Quality & Compliance — Grading, Packing, Delivery — Vervana",
   description:
-    "Three quality gates — graded at source, checked at pack, accepted at your gate — with lot traceability, platform labelling and debit-note rejections.",
+    "Three quality gates — graded at source, checked at pack, delivered to SOP — with quality inventory held to platform norms and lot traceability.",
   path: "/quality",
 });
 
@@ -31,7 +31,7 @@ const BLOCKS = [
   {
     id: "rejection",
     title: "Rejection and short supply",
-    body: "Rejections and shortfalls are recorded on a debit note against the GRN. No dispute, no chase.",
+    body: "Rejections and shortfalls are settled as per the platform\u2019s SOPs. No dispute, no chase.",
   },
 ];
 

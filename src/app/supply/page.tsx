@@ -22,7 +22,7 @@ export default function SupplyPage() {
       <PageHero
         eyebrow="The range"
         title="Thirty-six SKUs. Your grades, your packs."
-        intro="Twenty-four fruits and twelve vegetables, in the formats your platform runs. The list moves with the season; availability is confirmed on every indent."
+        intro="Twenty-four fruits and twelve vegetables, in the formats your platform runs. The list moves with the season; availability is confirmed against each demand."
         aside={<div className="hero-media"><HeroVisual /></div>}
       />
       <div className="sticky top-[var(--header-h)] z-30 border-b border-line bg-bg">
@@ -78,7 +78,7 @@ export default function SupplyPage() {
             intro={
               <p>
                 Grade is not a mood. Each SKU carries its own parameters — size band, colour, firmness and
-                how much defect is tolerated — agreed with your category team before the first indent.
+                how much defect is tolerated — agreed with your category team before the first supply.
               </p>
             }
           />
@@ -95,7 +95,7 @@ export default function SupplyPage() {
         </div>
       </section>
 
-      <CtaBand title="Send us your indent format." location="supply_cta" from="/supply" />
+      <CtaBand title="Tell us what you need." location="supply_cta" from="/supply" />
     </>
   );
 }

@@ -5,10 +5,10 @@ import { useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/
 import * as m from "motion/react-m";
 import type { Step } from "@/content/process";
 
-const STEP_DEG = 28;
+const STEP_DEG = 34;
 
 /**
- * The daily line as a dial. The section pins; scrolling turns the dial so the
+ * How supply works, as a dial. The section pins; scrolling turns the dial so the
  * active step sits at the top, and its time, title and detail fill the centre.
  * Shown from 1024px with motion allowed; otherwise the plain list (`fallback`).
  */
@@ -49,7 +49,7 @@ export function ArcTimeline({ steps, fallback }: { steps: Step[]; fallback: Reac
                 <div className="-mt-[7px] flex flex-col items-center">
                   <span className={`size-3.5 rounded-full border-2 ${i <= active ? "border-ink bg-ink" : "border-line-strong bg-bg"}`} />
                   <span className={`mono tabular mt-4 whitespace-nowrap ${i === active ? "text-ink" : "text-ink-2"}`}>
-                    {String(i + 1).padStart(2, "0")} · {st.time}
+                    {String(i + 1).padStart(2, "0")}{st.time ? ` · ${st.time}` : ""}
                   </span>
                   <span className={`mt-1 whitespace-nowrap font-display text-h3 ${i === active ? "text-ink" : "text-ink-2/70"}`}>
                     {st.title}
@@ -63,14 +63,14 @@ export function ArcTimeline({ steps, fallback }: { steps: Step[]; fallback: Reac
           <ol className="sr-only">
             {steps.map((st) => (
               <li key={st.title}>
-                {st.time}: {st.title}. {st.body}
+                {st.time ? `${st.time}: ` : ""}{st.title}. {st.body}
               </li>
             ))}
           </ol>
           <div aria-hidden="true" className="container-site absolute inset-x-0 top-[44%] text-center">
             <m.div key={active} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
               <p className="mono tabular text-olive">
-                Step {active + 1} of {steps.length} · {s.time}
+                Step {active + 1} of {steps.length}{s.time ? ` · ${s.time}` : ""}
               </p>
               <p className="mx-auto mt-4 max-w-[14ch] font-display text-[clamp(3rem,6vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em] text-ink">
                 {s.title}

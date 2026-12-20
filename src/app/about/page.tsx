@@ -7,15 +7,14 @@ import { SHOTS } from "@/content/images";
 export const metadata = pageMetadata({
   title: "About Vervana Services Private Limited",
   description:
-    "A Delhi NCR fresh produce supply company, incorporated in January 2026. We buy, grade, pack and deliver fruits and vegetables against the indent.",
+    "A Delhi NCR fresh produce supply company, incorporated in January 2026, supplying across Delhi NCR, Varanasi and Lucknow.",
   path: "/about",
 });
 
-const CREDENTIALS = ["DPIIT-recognised", "GST-registered", "FSSAI-registered", "Delhi NCR"];
+const CREDENTIALS = ["DPIIT-recognised", "GST-registered", "FSSAI-registered", "Delhi NCR · Varanasi · Lucknow"];
 
 const MILESTONES = [
-  { when: "Sep 2026", what: "First platform indent" },
-  { when: "Oct 2026", what: "Noida CPC line added" },
+  { when: "Sep 2026", what: "First platform supply" },
   { when: "Nov 2026", what: "Range extended to vegetables" },
 ];
 
@@ -39,7 +38,7 @@ export default function AboutPage() {
             </p>
             <p>
               We are a small team — two founders and a ground operations crew — and we run on the same rule
-              every day: buy against the indent, grade to the spec, deliver on time.
+              every day: source to demand, hold quality to the norms, deliver at the right time and place.
             </p>
           </div>
           <ul className="mt-12 flex flex-wrap gap-3" aria-label="Credentials">

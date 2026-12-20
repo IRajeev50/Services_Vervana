@@ -1,6 +1,6 @@
 # services.vervana.in
 
-Marketing website for **Vervana Services Private Limited**, a fresh fruits and vegetables supply business in Delhi NCR.
+Marketing website for **Vervana Services Private Limited**, a fresh fruits and vegetables supply business based in Delhi NCR, supplying Delhi NCR, Varanasi and Lucknow.
 
 This guide is written for someone who can edit text files but does not write code.
 
@@ -36,7 +36,7 @@ src/
   content/              ← MOST TEXT EDITS HAPPEN HERE
     site.ts             Navigation, contact details, platforms, stats strip, audience tiles
     supply.ts           Categories and SKUs, pack formats
-    process.ts          Daily-line steps, delivery points, quality gates, risk table, paperwork
+    process.ts          How-supply-works steps, cities supplied, quality gates
     faq.ts              Empty for now (no FAQ copy in the brief)
   components/
     layout/             Header, footer, WhatsApp button, analytics
@@ -53,7 +53,7 @@ screenshots/            Mobile (390×844) and desktop (1440×900) captures of ev
 
 ## 3. Editing copy
 
-- **Shared text** (nav labels, contact email, phone, SKUs, steps, delivery points, quality gates, the risk table) lives in `src/content/*.ts`. Change only the words between the quotes `"…"`. Keep the commas, brackets and quotes around them.
+- **Shared text** (nav labels, contact email, phone, SKUs, steps, cities supplied, quality gates) lives in `src/content/*.ts`. Change only the words between the quotes `"…"`. Keep the commas, brackets and quotes around them.
 - **Page-specific text** (headings and paragraphs) lives in that page's `src/app/<page>/page.tsx`. Look for the sentence you want to change and edit only the words.
 - An apostrophe inside page text is written as `&apos;` (for example `platform&apos;s`). Leave those as they are.
 - After editing, run `npm run build`. If it fails, the message tells you the file and line.

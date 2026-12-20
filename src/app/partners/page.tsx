@@ -46,7 +46,7 @@ export default function PartnersPage() {
 
       <Block id="platforms" title="Working with Blinkit and Zepto.">
         <p>
-          Daily indents, platform-spec packs and GRN-based supply. One vendor contact, one dispatch line,
+          Regular demand, platform-spec packs, and delivery as per platform SOPs. One vendor contact, one dispatch line,
           one invoice trail.
         </p>
         <LogoStrip height={28} className="mt-8" />

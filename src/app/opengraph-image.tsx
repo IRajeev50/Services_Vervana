@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Vervana — Farm gate to your dock. Graded, packed, on indent.";
+export const alt = "Vervana — Farm gate to your dock. Right time, right place.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -25,9 +25,9 @@ export default function OgImage() {
           <div style={{ fontSize: 18, color: "#5C6B62", letterSpacing: 6, marginTop: 4 }}>SERVICES</div>
         </div>
         <div style={{ display: "flex", fontSize: 72, fontWeight: 700, color: "#14201A", lineHeight: 1.05, letterSpacing: -2, maxWidth: 980 }}>
-          Farm gate to your dock. Graded, packed, on indent.
+          Farm gate to your dock. Right time, right place.
         </div>
-        <div style={{ fontSize: 26, color: "#2F7D4F" }}>Fresh produce supply · Delhi NCR</div>
+        <div style={{ fontSize: 26, color: "#2F7D4F" }}>Fresh produce supply · Delhi NCR · Varanasi · Lucknow</div>
       </div>
     ),
     size,

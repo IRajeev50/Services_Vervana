@@ -14,6 +14,7 @@ export function organizationJsonLd() {
       addressLocality: "Delhi NCR",
       addressCountry: "IN",
     },
+    areaServed: ["Delhi NCR", "Varanasi", "Lucknow"],
     // TODO: add official profile URLs (e.g. LinkedIn) to sameAs when available.
   };
 }

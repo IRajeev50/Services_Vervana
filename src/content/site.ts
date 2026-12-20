@@ -61,19 +61,17 @@ export const PLATFORMS = [
  */
 export const SHOW_STATS = false;
 
-export const STATS = [
+export const STATS: { value: number | string; label: string }[] = [
   { value: 36, label: "SKUs in range" },
-  { value: 3, label: "NCR delivery points" },
-  { value: 14, label: "lines in a single indent" },
-  { value: "Daily", label: "indents since Sep 2026" },
-] as const;
+  { value: 3, label: "cities supplied" },
+];
 
 export const COPYRIGHT_YEAR = 2026;
 
 export const AUDIENCES = [
   {
     title: "Quick-commerce platforms",
-    body: "Daily indents, platform-spec packs and GRN-based supply.",
+    body: "Regular demand, platform-spec packs, delivery as per platform SOPs.",
     href: "/partners",
   },
   {
