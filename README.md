@@ -90,7 +90,7 @@ Put these in `.env.local` on your computer and in `.env.production.local` on the
 | Name | What it is |
 |---|---|
 | `RESEND_API_KEY` | API key from resend.com |
-| `ENQUIRY_TO_EMAIL` | Inbox that receives enquiries (e.g. `connectv@vervana.in`) |
+| `ENQUIRY_TO_EMAIL` | Inbox that receives enquiries (e.g. `vervanaservices@gmail.com`) |
 | `ENQUIRY_FROM_EMAIL` | Sender address on a domain verified in Resend, e.g. `Vervana <enquiries@services.vervana.in>` |
 | `LEADS_SHEET_WEBHOOK_URL` | Optional. Google Apps Script web-app URL that appends a row per enquiry |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | e.g. `919812345678` |

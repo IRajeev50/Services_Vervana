@@ -17,7 +17,7 @@ export const SITE = {
  */
 export const CONTACT = {
   // TODO: confirm this inbox is live before launch (master plan §tech).
-  email: "connectv@vervana.in",
+  email: "vervanaservices@gmail.com",
   // TODO: add the public phone number, e.g. "+91 98XXX XXXXX". Hidden while empty.
   phone: "",
   // TODO: confirm whether to show the registered address or the Delhi operating address.
