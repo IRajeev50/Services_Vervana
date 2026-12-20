@@ -113,7 +113,7 @@ export function ArcTimeline({ steps, fallback }: { steps: Step[]; fallback: Reac
                 <p className="aura-title relative mx-auto mt-4 max-w-[14ch] font-display text-[clamp(3.25rem,6.6vw,6.25rem)] font-medium leading-[0.95] tracking-[-0.03em]">
                   {s.title}
                 </p>
-                <p className="prose-width relative mx-auto mt-6 text-lead text-night-ink-2">{s.body}</p>
+                <p className="prose-width relative mx-auto mt-6 text-lead text-night-ink/90">{s.body}</p>
               </m.div>
             </AnimatePresence>
           </div>
